@@ -1,0 +1,2 @@
+exact rectangular reciprocity and trace comparisons: 64
+exact entries obeying off-diagonal <= diagonal: 3600

@@ -1,0 +1,11 @@
+R=10 fields=12 seed=20261209 betas=0.3,0.8,1.5,2.5
+(5) cap / sum of strip conductances: 0.995458
+(4) max_x,y G(x,y)/G(y,y): 1
+(4) max_x E^x tau / sum_y pi(y)R(y,Z): 0.996025
+(6) R(0,Z) / (m sum_i R_i): 0.0405163
+(1) min over B(R) of (max neighbour u - u) [>0]: 2.55152e-12
+(2) Caccioppoli ratio: 0.198197
+(3) P(tau<=t)/(e u(0)): 0.524393
+(7) largest increase p_{2k+2}-p_{2k} [<=0]: -1.19802e-06
+(7) (T+1)p_{2T}/(pi(0)R(0,Z_{2T})): 0.326303
+(7) Cauchy-Schwarz ratio P(X_T in A)^2 / (p_2T pi(A)/pi(0)): 0.495709

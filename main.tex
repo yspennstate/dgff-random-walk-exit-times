@@ -1,0 +1,757 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[Fixed-origin exit times of the walk driven by the 2D DGFF]{Fixed-origin exit times of the random walk driven by the two-dimensional discrete Gaussian free field}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\capa}{\operatorname{cap}}
+\newcommand{\Reff}{\mathcal{R}}
+\newcommand{\ann}{\mathbf{P}}
+\newcommand{\Ex}{\mathbf{E}}
+\setlength{\emergencystretch}{3em}
+
+\begin{abstract}
+Let $h$ be the discrete Gaussian free field on $\Z^2$ pinned at the origin and, for $\beta>0$, let $X$ be the random walk started at $0$ with conductance $e^{\beta(h_x+h_y)}$ on each nearest-neighbour edge $\{x,y\}$. Biskup, Ding and Goswami showed that the expected exit time from the box of radius $R$ is $R^{\psi(\beta)+o(1)}$ and proved the matching lower bound on the displacement; the upper bound on the displacement is Problem~16.12 in Biskup's lecture notes. We prove that, for every $\beta>0$, almost surely with respect to the field and the walk, the exit time $\tau_R$ from the box of radius $R$ satisfies $\log\tau_R=\psi\log R+O(\sqrt{\log R})$ for all large $R$, and the running maximum satisfies $\log\max_{k\le T}|X_k|=(\log T)/\psi+O(\sqrt{\log T})$ for all large $T$. This answers Problem~16.12 for almost every field and with the running maximum in place of the endpoint. We also show that both tails of $\log\tau_R-\psi\log R$ decay exponentially beyond the scale $\sqrt{\log R}$, that $\mathbf E[\tau_R^q]=R^{q\psi}e^{O(\sqrt{\log R})}$ for $0<q\le\min\{1,\sqrt{\pi/2}/\beta\}$ and for small negative $q$, and that, with field probability close to one, the return probability at time $2T$ is $T^{-1}e^{O(\sqrt{\log T})}$ and the endpoint at time $T$ lies at distance $T^{1/\psi}e^{O(\sqrt{\log T})}$. The proof bounds the energy of the Laplace transform of the exit time by an annular capacity and obtains a lower bound on the local Dirichlet energy along a coarse path in terms of a discrete Liouville first-passage percolation distance, whose exponent is positive by a result of Ding, Gwynne and Sepúlveda.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The model}
+Let $h=\{h_x\}_{x\in\Z^2}$ be the discrete Gaussian free field (DGFF) on $\Z^2$ pinned at the origin: the centred Gaussian process with $h_0=0$ and $\E(h_xh_y)=G_{\Z^2\setminus\{0\}}(x,y)$, the expected number of visits to $y$ of simple random walk started at $x$ and killed on hitting $0$. Fix $\beta>0$. Conditionally on $h$, let $X=(X_k)_{k\ge0}$ be the discrete-time Markov chain on $\Z^2$ with transition probabilities
+\[
+ P_h(x,y)=\frac{e^{\beta(h_y-h_x)}}{\sum_{w\sim x}e^{\beta(h_w-h_x)}}=\frac{c_{xy}}{\pi_h(x)},\qquad c_{xy}=e^{\beta(h_x+h_y)},\quad \pi_h(x)=\sum_{w\sim x}c_{xw},
+\]
+for nearest neighbours $x\sim y$. This is the walk of Biskup, Ding and Goswami~\cite[(1.1)--(1.8)]{BDG} (who write $\gamma$ for $\beta$ and $\eta$ for $h$) and of Biskup's notes~\cite[Section~13]{Bis20}; it is reversible with respect to $\pi_h$. We write $P^x_h$ for its law started at $x$, $\Pb$ for the law of $h$, and $\ann=\Pb\otimes P^0_h$ (with expectation $\Ex$) for the joint law of field and walk. Put
+\[
+ g_0=\frac2\pi,\qquad \lambda=\beta\sqrt{g_0}=\frac{\beta}{\sqrt{\pi/2}},\qquad
+ \psi=\psi(\beta)=\begin{cases}2+2\lambda^2,&\lambda\le1,\\ 4\lambda,&\lambda\ge1,\end{cases}\qquad p_*=\min\{1,1/\lambda\}.
+\]
+This $\psi$ is the exponent of~\cite[(1.5)]{BDG} and $\theta(\beta)$ of~\cite[(13.9)]{Bis20}. Note that $2+2p_*^2\lambda^2=p_*\psi$. Let $|x|$ denote the $\ell^\infty$ norm, $B(R)=\{x\in\Z^2:|x|\le R\}$,
+\[
+ \tau_R=\inf\{k\ge0:X_k\notin B(R)\},\qquad M_T=\max_{0\le k\le T}|X_k| .
+\]
+Thus $\{M_T>R\}=\{\tau_R\le T\}$, and $R\mapsto\tau_R$ is nondecreasing.
+
+\subsection{Results}
+
+\begin{theorem}[Almost-sure exit window]\label{thm:as}
+For every $\beta>0$ there is $K<\infty$ such that, $\ann$-almost surely,
+\[
+ |\log\tau_R-\psi\log R|\le K\sqrt{\log R}\quad\text{for all sufficiently large integers }R,
+\]
+and
+\[
+ \Big|\log M_T-\frac{\log T}{\psi}\Big|\le K\sqrt{\log T}\quad\text{for all sufficiently large integers }T.
+\]
+\end{theorem}
+
+\begin{corollary}[Problem 16.12 of~\cite{Bis20}]\label{cor:problem}
+For every $\beta>0$ there is $K<\infty$ such that for $\Pb$-almost every $h$,
+\[
+ \lim_{T\to\infty}P_h^0\Big(\max_{k\le T}|X_k|_2\le T^{1/\psi}e^{K\sqrt{\log T}}\Big)=1,
+\]
+where $|\cdot|_2$ is the Euclidean norm. In particular, for each $\delta>0$, $P^0_h(|X_T|_2\le T^{1/\psi}e^{(\log T)^{1/2+\delta}})\to1$ for $\Pb$-almost every $h$, which is~\cite[(16.20)]{Bis20} with almost-sure convergence in place of convergence in probability.
+\end{corollary}
+
+The next theorem gives the quantitative statements from which Theorem~\ref{thm:as} is derived.
+
+\begin{theorem}[Deviations and moments]\label{thm:dev}
+For every $\beta>0$ there are $A,C<\infty$ and $c>0$ such that, with $L=\log R$, for all sufficiently large $R$ and all $S\ge A\sqrt L$:
+\begin{enumerate}
+\item[(a)] $\displaystyle \Pb\Big(\max_{x\in B(R)}P_h^x\big(\tau_R>R^\psi e^{S}\big)>e^{-cS}\Big)\le Ce^{-cS}$;
+\item[(b)] $\displaystyle \Pb\Big(\max_{x\in B(\lfloor R/8\rfloor)}P_h^x\big(\tau_R\le R^\psi e^{-S}\big)>e^{-cS}\Big)\le Ce^{-cS}$;
+\item[(c)] $\ann\big(|\log\tau_R-\psi L|\ge S\big)\le Ce^{-cS}$.
+\end{enumerate}
+Moreover, for all sufficiently large $R$,
+\begin{enumerate}
+\item[(d)] $R^{q\psi}e^{-C\sqrt L}\le\Ex[\tau_R^q]\le R^{q\psi}e^{C\sqrt L}$ for every $0<q\le p_*$, with $C$ depending on $q$;
+\item[(e)] there is $q_0=q_0(\beta)>0$ such that $R^{-q\psi}e^{-C\sqrt L}\le\Ex[\tau_R^{-q}]\le R^{-q\psi}e^{C\sqrt L}$ for $0<q\le q_0$.
+\end{enumerate}
+In particular $\log\Ex[\tau_R^q]/\log R\to q\psi$ for $q\in[-q_0,p_*]$.
+\end{theorem}
+
+\begin{theorem}[Endpoint and return probability]\label{thm:endpoint}
+For every $\beta>0$ there are $K_0,C<\infty$ and $c>0$ such that for every $K\ge K_0$,
+\[
+ \limsup_{T\to\infty}\Pb\big(\mathcal E_T(K)^c\big)\le Ce^{-cK^2},
+\]
+where $\mathcal E_T(K)$ is the event that
+\[
+ T^{-1}e^{-K\sqrt{\log T}}\le P_h^0(X_{2T}=0)\le T^{-1}e^{K\sqrt{\log T}}
+\]
+and
+\[
+ P^0_h\big(|X_T|<T^{1/\psi}e^{-K\sqrt{\log T}}\big)+P^0_h\big(M_T>T^{1/\psi}e^{K\sqrt{\log T}}\big)\le e^{-cK\sqrt{\log T}}.
+\]
+\end{theorem}
+
+In words: $P^0_h(X_{2T}=0)=T^{-1}e^{O_{\Pb}(\sqrt{\log T})}$, and $(\log|X_T|-(\log T)/\psi)/\sqrt{\log T}$ is tight under $\ann$. Our argument makes the return-probability window of Theorem~\ref{thm:endpoint} almost sure only at the cost of a factor $\sqrt{\log\log T}$ in the exponent (Corollary~\ref{cor:as-return}); see Problem~\ref{op:return}. None of the theorems gives a lower bound on the size of the fluctuations; whether $\sqrt{\log R}$ is their true order is open (Problem~\ref{op:scale}).
+
+\subsection{Prior work and what is new}
+Biskup, Ding and Goswami~\cite{BDG} proved that the return probability satisfies $e^{-(\log T)^{1/2+\delta}}T^{-1}\le P^0_h(X_{2T}=0)\le e^{(\log T)^{1/2+\delta}}T^{-1}$ with probability tending to one~\cite[Theorem~1.1]{BDG}, that $N^\psi e^{-(\log N)^{1/2+\delta}}\le E^0_h\tau_N\le N^\psi e^{(\log N)^{1/2+\delta}}$ with probability tending to one~\cite[Theorem~1.2]{BDG}, and the displacement lower bound $P^0_h(|X_T|\ge e^{-(\log T)^{1/2+\delta}}T^{1/\psi})\to1$~\cite[Theorem~1.3]{BDG}; the effective-resistance bounds behind these are~\cite[Theorem~1.4]{BDG}. After Theorem~1.2 they write that they had only been able to prove the lower bound on the displacement, because it was not known whether $\tau_N$ is comparable to its expectation. Biskup's notes restate these results~\cite[Theorem~13.3, Corollary~13.4]{Bis20} and pose the upper bound as Problem~16.12, eq.~(16.20), adding that a key issue is to show that $\tau_N$ is reasonably concentrated around its expectation. Lee~\cite[Theorem~4.15]{Lee21} asserts, for the random walk driven by the GFF, the exponent relations $d_w=d_f$ and $d_s=2$, where $d_w$ is defined through almost-sure bounds $R^{d_w\pm\delta}$ on exit times~\cite[Section~1.2]{Lee21}; the network in~\cite[Section~4.4]{Lee21} has conductances $e^{\gamma(\eta_u-\eta_v)}$ rather than $e^{\gamma(\eta_u+\eta_v)}$; the paper appeared as~\cite{Lee23}. An exponent-level statement $R^{\psi+o(1)}$ does not give the precision $e^{(\log T)^{1/2+\delta}}$ required in~(16.20). Ding and Wang~\cite{DW26} prove tightness at high temperature, as the mesh size tends to $0$, of random walks on a fine lattice whose edge resistances are a regularized exponential of the whole-plane GFF; this is a scaling-limit question for a different model. Armstrong, Bou-Rabee and Kuusi~\cite{ABK26} obtain a scaling limit at weak disorder for Brownian motion with drift given by the gradient of a log-correlated potential. For random planar maps in the $\gamma$-LQG universality class, Gwynne and Hutchcroft~\cite{GH20} proved the analogous upper bound $n^{1/d_\gamma+o(1)}$ on the displacement.
+
+The new results are as follows. Theorem~\ref{thm:as} gives the displacement upper bound asked for in~\cite[Problem~16.12]{Bis20} for every $\beta>0$, from the fixed origin, for the running maximum and for almost every field, with error $e^{O(\sqrt{\log T})}$ in place of $e^{(\log T)^{1/2+\delta}}$. It also shows that $\log\tau_R$ lies within $O(\sqrt{\log R})$ of $\psi\log R$, almost surely and with exponential tails beyond that scale (Theorem~\ref{thm:dev}(c)); this weak form of the concentration that~\cite{Bis20} identifies as the key issue suffices for~\cite[(16.20)]{Bis20}, while concentration of $\tau_R$ around $E^0_h\tau_R$ in the sense of tightness remains open (Problem~\ref{op:concentration}). The annealed moment asymptotics of Theorem~\ref{thm:dev}(d)--(e), the return-probability window $T^{-1}e^{O_\Pb(\sqrt{\log T})}$ and the two-sided endpoint window of Theorem~\ref{thm:endpoint} appear to be new; the latter improves~\cite[Theorems~1.1 and~1.3]{BDG} from $(\log T)^{1/2+\delta}$ to $\sqrt{\log T}$.
+
+\subsection{Method and credits}
+The proof has three ingredients. First, for $u(x)=E^x_he^{-\tau_R/t}$, a Caccioppoli inequality bounds the Dirichlet energy of $u$ in $B(R/2)$, and $t^{-1}\sum\pi_hu^2$ there, by the capacity of the annulus $B(R)\setminus B(R/2)$ (Lemma~\ref{lem:laplace}); the capacity is $e^{O(\sqrt{\log R})}$ (Lemma~\ref{lem:cap}). Second, $u$ increases strictly along a path from the starting point to the boundary. Each mesoscopic tile crossed by that path contains a large reversible mass at small resistance from the path (Proposition~\ref{prop:cell}), so it contributes Dirichlet energy at least proportional to the exponential of a coarse field. Third, a coupling of the mesoscopic harmonic averages to a coarse DGFF (Lemma~\ref{lem:mesh}) identifies the sum of these energy contributions along the path with a discrete Liouville first-passage percolation (LFPP) distance. Its exponent is positive for every parameter by Ding, Gwynne and Sepúlveda~\cite[Theorem~1.1]{DGS}. For slow exits, a Gaussian tilt shows that $\sum_y\pi_h(y)\Reff(y,\partial B(R))$, which bounds every quenched mean exit time, has the moments of the volume (Proposition~\ref{prop:theta}).
+
+The resistance estimates rest on the work of Biskup, Ding and Goswami: the rectangle-crossing quantile~\cite[Proposition~4.11]{BDG}, the Lipschitz property of log-resistance~\cite[Lemma~4.15]{BDG} with Gaussian concentration~\cite[(4.79)]{BDG}, the level-set cardinality bound~\cite[Theorem~3.12]{BDG}, the Gibbs--Markov property~\cite[Lemma~3.6]{BDG}, and the idea of gluing path families~\cite[Lemma~2.4]{BDG}. We also use the tightness of the DGFF maximum of Bramson and Zeitouni~\cite{BZ12}, see~\cite[(3.51)]{BDG}, the planar crossing duality in Kesten's book~\cite[Proposition~2.2]{Kes82}, and the potential-kernel representation of the Green function~\cite[Lemmas~1.19 and~1.21]{Bis20}. Each is credited again where it is used.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects Gaussian, network and planar facts. Section~\ref{sec:coupling} contains the two couplings. Section~\ref{sec:resistance} proves the resistance and mass estimates in Dirichlet fields. Sections~\ref{sec:slow} and~\ref{sec:fast} treat slow and fast exits, and Section~\ref{sec:proofs} proves the theorems. Remarks~\ref{rem:num-network}, \ref{rem:num-pinned}, \ref{rem:num-mesh} and~\ref{rem:num-dual} list the finite computations that accompany the proofs.
+
+\subsection*{Conventions}
+Constants $C,c\in(0,\infty)$ depend only on $\beta$ and on explicitly named parameters, and may change from line to line. For a finite $V\subset\Z^2$, $\partial V$ denotes the external vertex boundary. For $v\in\Z^2$, $B_v(N)=v+B(N)$. A \emph{rectangle} is a set $Q=([x_0,x_1]\times[y_0,y_1])\cap\Z^2$; its left, right, bottom and top sides are $\{x=x_0\}$, $\{x=x_1\}$, $\{y=y_0\}$, $\{y=y_1\}$, and an LR (resp.\ TB) crossing of $Q$ is a nearest-neighbour path in $Q$ from its left to its right (resp.\ bottom to top) side. For a real function $\varphi$ defined near an edge $e=\{x,y\}$ write $c^\varphi_e=e^{\beta(\varphi_x+\varphi_y)}$ and $\pi^\varphi(x)=\sum_{w\sim x}c^\varphi_{xw}$. Effective resistances $\Reff^\varphi(\cdot,\cdot)$ always refer to an explicitly specified finite set of edges with these conductances, and both terminals are wired. In particular $\Reff^\varphi_{\rm LR}(Q)$ and $\Reff^\varphi_{\rm TB}(Q)$ are computed with the edges having both endpoints in $Q$. For $R\ge1$, $\mathcal N_R$ is the network of edges with at least one endpoint in $B(R)$, $Z_R=\partial B(R)$, and $\capa^\varphi(A,Z_R)$, $\Reff^\varphi(y,Z_R)$ are computed in $\mathcal N_R$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Green functions and Dirichlet fields}
+For finite $V\subset\Z^2$, $G_V(x,y)$ is the expected number of visits to $y$ of simple random walk started at $x$ before it exits $V$. The \emph{Dirichlet DGFF on $V$} is the centred Gaussian field $\chi^V$ with $\chi^V=0$ off $V$ and covariance $G_V$ on $V$, as in~\cite[(3.9)]{BDG}. Its density on $\R^V$ is proportional to $\exp(-\frac18\sum_{e}(\nabla f(e))^2)$, the sum running over all edges of $\Z^2$ with $f=0$ off $V$. If $U\subset V$, then $\chi^V=\chi^U+\mathcal H$ on $V$, where $\chi^U$ is a Dirichlet DGFF on $U$, $\mathcal H$ is independent of $\chi^U$, equals $\chi^V$ off $U$, and is discrete harmonic in $U$ with $\mathcal H(x)=E[\chi^V_x\mid\chi^V_w,\,w\notin U]$ (the Gibbs--Markov property~\cite[Lemma~3.6]{BDG}). We call $\chi^U$ the \emph{Dirichlet component of $\chi^V$ in $U$}. If $U$ is a union of sets $U_1,\dots,U_m$ no two of which contain adjacent vertices, the Dirichlet components of $\chi^V$ in the $U_i$ are independent, and each coincides on $U_i$ with the Dirichlet component in $U$.
+
+Let $a$ be the potential kernel of simple random walk, $a(0)=0$. By~\cite[Lemma~1.21]{Bis20}, $a(x)=g_0\log|x|_2+c_0+O(|x|_2^{-2})$; in particular $a(x)\le g_0\log(1+|x|)+C$. By~\cite[Lemma~1.19]{Bis20}, for finite $V$ and $x,y\in V$,
+\begin{equation}\label{eq:green-a}
+ G_V(x,y)=-a(x-y)+\sum_{z\in\partial V}H^V(x,z)\,a(z-y),
+\end{equation}
+where $H^V(x,\cdot)$ is the exit distribution of simple random walk from $V$. By~\cite[Exercise~1.20]{Bis20} (also~\cite[(3.14)]{BDG}), $\E(h_xh_y)=a(x)+a(y)-a(x-y)$; in particular $\Var(h_x-h_y)=2a(x-y)$.
+
+\begin{lemma}\label{lem:green}
+Fix $\rho\in(0,1)$. There is $C_\rho$ such that for every box $\Lambda=B_v(N)$ and $x,y\in B_v(\rho N)$,
+\[
+ \big|G_\Lambda(x,y)-g_0\log N+a(x-y)\big|\le C_\rho .
+\]
+Consequently $|\Var(\chi^\Lambda_x-\chi^\Lambda_y)-2a(x-y)|\le 4C_\rho$ for such $x,y$. Moreover, for every finite $V$ and $x,y\in V$: $\Var(\chi^V_x-\chi^V_y)\le2a(x-y)$, and $\Var\chi^V_x\le g_0\log N+C$ whenever $V\subset B_x(N)$, $N\ge 2$.
+\end{lemma}
+
+\begin{proof}
+In~\eqref{eq:green-a}, every $z\in\partial\Lambda$ satisfies $(1-\rho)N\le|z-y|_2\le 3N$, so $a(z-y)=g_0\log N+O_\rho(1)$ by~\cite[Lemma~1.21]{Bis20}; this gives the first claim, and the second follows by expanding the variance. For the third, if $V\subset V'$ then $\chi^{V'}=\chi^V+\mathcal H$ with independent summands, so $\Var(\chi^V_x-\chi^V_y)\le\Var(\chi^{V'}_x-\chi^{V'}_y)$. Take $V'=B(K)$ and let $K\to\infty$: by~\eqref{eq:green-a}, $G_{B(K)}(x,x)+G_{B(K)}(y,y)-2G_{B(K)}(x,y)=2a(x-y)+\sum_z\big(H(x,z)-H(y,z)\big)\big(a(z-x)-a(z-y)\big)$, and the sum tends to $0$ because $|a(z-x)-a(z-y)|\to0$ uniformly in $z\in\partial B(K)$. The last claim follows from $G_V(x,x)\le G_{B_x(N)}(x,x)$ and the first claim.
+\end{proof}
+
+\subsection{Gaussian tools}
+
+\begin{lemma}\label{lem:gauss}
+Let $(X_1,\dots,X_n)$ be centred jointly Gaussian with $\max_i\Var X_i\le\sigma^2$.
+\begin{enumerate}
+\item[(i)] $\Pb(\max_i|X_i|>u)\le2ne^{-u^2/(2\sigma^2)}$ for $u>0$, and $\E e^{\mu\max_i|X_i|}\le(1+6\mu\sigma)\exp\big(\mu\sigma\sqrt{2\log(2n)}+\mu^2\sigma^2/2\big)$ for $\mu\ge0$.
+\item[(ii)] (Gaussian concentration.) If $F:\R^n\to\R$ satisfies $|F(x)-F(y)|\le\kappa\max_i|x_i-y_i|$, then $\Pb(|F(X)-\E F(X)|\ge u)\le2e^{-u^2/(2\kappa^2\sigma^2)}$.
+\item[(iii)] (Positive regression.) Let $Y$ be a further centred Gaussian variable, jointly Gaussian with $X$, with $\Var Y>0$ and $\Cov(Y,X_i)\ge0$ for all $i$. If $F\subset\R^n$ is decreasing (that is, $x\in F$ and $x'\le x$ coordinatewise imply $x'\in F$), then $b\mapsto\Pb(X\in F\mid Y=b)$ is nonincreasing and $\Pb(X\in F,\,Y\ge t)\le\Pb(X\in F)\Pb(Y\ge t)$ for every $t$.
+\item[(iv)] (Tilting.) If $Y$ is a linear functional of $X$, then under $e^{Y}\Pb/\E e^{Y}$ the vector $X$ is Gaussian with the same covariance and mean vector $(\Cov(X_i,Y))_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The first bound is a union bound. For the second, $W=\max_i|X_i|$ is the maximum of the $2n$ Gaussians $\pm X_i$, so $\E W\le\sigma\sqrt{2\log(2n)}$, and the Borell--Tsirelson--Ibragimov--Sudakov inequality in the form~\cite[Lemma~3.1]{BDG} gives $\Pb(W-\E W\ge x)\le2e^{-x^2/(2\sigma^2)}$; hence $\E e^{\mu(W-\E W)}\le1+\int_0^\infty2\mu e^{\mu x-x^2/(2\sigma^2)}dx\le1+2\sqrt{2\pi}\mu\sigma e^{\mu^2\sigma^2/2}$. (ii) This is~\cite[(4.79)]{BDG}, which follows from the Gaussian isoperimetric inequality of Sudakov--Tsirelson and Borell~\cite{ST74,Bor75} applied to $F(\Sigma^{1/2}\cdot)$, a $\kappa\sigma$-Lipschitz function in the Euclidean norm. (iii) Write $X=Y\,\Cov(Y,X)/\Var Y+\hat X$ with $\hat X$ independent of $Y$. Then $\Pb(X\in F\mid Y=b)=\Pb(b\,\Cov(Y,X)/\Var Y+\hat X\in F)$ is nonincreasing in $b$, and for a nonincreasing function $g$, $\E[g(Y)\mathbf 1_{Y\ge t}]\le\E g(Y)\,\Pb(Y\ge t)$ by Chebyshev's association inequality. (iv) is the Cameron--Martin formula in finite dimensions.
+\end{proof}
+
+\subsection{Electrical networks}
+In this subsection $\mathcal N$ is a finite connected network with vertex set $W\cup Z$, $W\cap Z=\emptyset$, conductances $c_e>0$, containing every edge of $\Z^2$ incident to $W$, and $\pi(x)=\sum_{y}c_{xy}$ for $x\in W$. The walk on $\mathcal N$ is killed at the hitting time $\tau$ of $Z$, $G_Z(x,y)$ is its Green function, and $\Reff(\cdot,\cdot)$, $\capa(\cdot,\cdot)$ are computed in $\mathcal N$. The energy of $f$ on an edge set $E'$ is $\mathcal E_{E'}(f)=\sum_{e\in E'}c_e(\nabla f(e))^2$.
+
+\begin{lemma}[Laplace transform of the exit time]\label{lem:laplace}
+Let $t>0$, $m=e^{1/t}-1\ge1/t$ and $u(x)=E^xe^{-\tau/t}$ ($u=1$ on $Z$).
+\begin{enumerate}
+\item[(i)] $\sum_yc_{xy}(u(y)-u(x))=m\pi(x)u(x)$ for $x\in W$. Consequently from every $x\in W$ there is a nearest-neighbour path $x=\gamma_0,\gamma_1,\dots,\gamma_k\in Z$ with $u(\gamma_{j+1})>u(\gamma_j)$ for all $j$.
+\item[(ii)] For every $\eta:W\cup Z\to[0,1]$ with $\eta=0$ on $Z$,
+\[
+ \mathcal E(\eta u)+m\sum_{x\in W}\pi(x)\eta(x)^2u(x)^2\le\mathcal E(\eta),
+\]
+the energies being over all edges of $\mathcal N$. In particular, if $A\subset W$ and $E_A$ denotes the edges with both endpoints in $A$, then $\mathcal E_{E_A}(u)+t^{-1}\sum_{x\in A}\pi(x)u(x)^2\le\capa(A,Z)$.
+\item[(iii)] $P^x(\tau\le t)\le e\,u(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the Markov property $u(x)=e^{-1/t}\sum_yP(x,y)u(y)$, which is the identity. Since $u>0$ on $W$, the right side is positive, so some neighbour $y$ of $x$ has $u(y)>u(x)$. Following such neighbours never revisits a vertex, and $W$ is finite, so the path reaches $Z$. (ii) Multiply the identity in (i) by $\eta(x)^2u(x)$ and sum over $x\in W$; since $\eta=0$ on $Z$ we may sum over all vertices. Every edge $e=\{x,y\}$ contributes $c_e\big(\eta_x^2u_x(u_y-u_x)+\eta_y^2u_y(u_x-u_y)\big)=-c_e(u_x-u_y)(\eta_x^2u_x-\eta_y^2u_y)$ to the left side, so
+\[
+ \sum_ec_e(u_x-u_y)(\eta_x^2u_x-\eta_y^2u_y)+m\sum_x\pi(x)\eta_x^2u_x^2=0 .
+\]
+Using $(u_x-u_y)(\eta_x^2u_x-\eta_y^2u_y)=(\eta_xu_x-\eta_yu_y)^2-u_xu_y(\eta_x-\eta_y)^2$ and $0\le u\le1$ gives $\mathcal E(\eta u)+m\sum_x\pi(x)\eta_x^2u_x^2=\sum_ec_eu_xu_y(\eta_x-\eta_y)^2\le\mathcal E(\eta)$. For the last claim take $\eta$ the equilibrium potential ($\eta=1$ on $A$, $\eta=0$ on $Z$, harmonic elsewhere), for which $\mathcal E(\eta)=\capa(A,Z)$, and note $\nabla(\eta u)=\nabla u$ on $E_A$. (iii) $u(x)\ge e^{-1}P^x(\tau\le t)$.
+\end{proof}
+
+\begin{lemma}[Green function and return probability]\label{lem:greenfn}
+\begin{enumerate}
+\item[(i)] For $x,y\in W$, the Green function satisfies $G_Z(x,y)\le G_Z(y,y)=\pi(y)\Reff(y,Z)$. Hence $E^x\tau\le\Theta:=\sum_{y\in W}\pi(y)\Reff(y,Z)$ for every $x\in W$.
+\item[(ii)] Let $X$ be the walk on $\Z^2$ with conductances $c^h$ and $p_k=P^0_h(X_k=0)$. Then $k\mapsto p_{2k}$ is nonincreasing. For every integer $T\ge0$, $(T+1)p_{2T}\le\pi_h(0)\Reff^h(0,Z_{2T})$, and $P^0_h(X_T\in A)^2\le p_{2T}\pi_h(A)/\pi_h(0)$ for every finite $A\subset\Z^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the strong Markov property at the hitting time of $y$,
+\[
+ G_Z(x,y)=P^x(\text{hit }y\text{ before }\tau)\,G_Z(y,y),
+\]
+and the number of visits to $y$ started from $y$ is geometric with mean $1/P^y(\tau<\tau_y^+)=\pi(y)\Reff(y,Z)$. Sum over $y$. (ii) Let $f=\mathbf 1_0/\pi_h(0)$. By reversibility $(P^kf)(x)=P^k(0,x)/\pi_h(x)$, so $\|P^kf\|^2_{\ell^2(\pi_h)}=\sum_xP^k(0,x)^2/\pi_h(x)=p_{2k}/\pi_h(0)$; $P$ is a self-adjoint contraction on $\ell^2(\pi_h)$, so $p_{2k}$ is nonincreasing. Since $|X_k|\le k$, the walk cannot leave $B(2T)$ before time $2T+1$, and $p_k=0$ for odd $k$; hence, by (i) applied to $\mathcal N_{2T}$,
+\[
+ (T+1)p_{2T}\le\sum_{k\le2T}p_k\le G_{Z_{2T}}(0,0)=\pi_h(0)\Reff^h(0,Z_{2T}).
+\] Finally, by Cauchy--Schwarz and reversibility,
+\[
+ P^0_h(X_T\in A)^2\le\pi_h(A)\sum_{x\in A}\frac{P^T(0,x)^2}{\pi_h(x)}\le\frac{\pi_h(A)\,p_{2T}}{\pi_h(0)}.
+\]
+\end{proof}
+
+\begin{lemma}[Comparisons]\label{lem:compare}
+\begin{enumerate}
+\item[(i)] (Dirichlet principle.) If $f$ is a function on the vertices of a finite network with $f=0$ on a set $Y$ and $f(y)=v$, then its energy is at least $v^2/\Reff(y,Y)$.
+\item[(ii)] (Rayleigh.) If $\varphi\le\varphi'+\kappa$ on the vertices of a finite edge set, then resistances satisfy $\Reff^{\varphi'}\le e^{2\beta\kappa}\Reff^{\varphi}$, capacities satisfy $\capa^{\varphi}\le e^{2\beta\kappa}\capa^{\varphi'}$, and $\pi^\varphi\le e^{2\beta\kappa}\pi^{\varphi'}$.
+\item[(iii)] (Gauge.) Adding a constant $\kappa$ to the field multiplies all conductances by $e^{2\beta\kappa}$ and leaves the transition probabilities, hence the law of the walk and $u$ in Lemma~\ref{lem:laplace}, unchanged; the products $\pi(y)\Reff(y,Z)$ are unchanged.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is the variational characterization of $\Reff$; (ii) and (iii) are immediate from $c^{\varphi+\kappa}=e^{2\beta\kappa}c^\varphi$ and Rayleigh monotonicity.
+\end{proof}
+
+The next lemma is a weak form of the gluing lemma of Biskup, Ding and Goswami~\cite[Lemma~2.4]{BDG}, which gives the same bound without the factor $m$. We include its short proof, which applies verbatim with wired terminal sets.
+
+\begin{lemma}[Gluing path families]\label{lem:glue}
+Let $\mathcal N$ be a network on a subset of $\Z^2$ with conductances $c$. For $i=1,\dots,m$ let $E_i$ be a finite edge set and $A_i,B_i$ disjoint vertex sets, and let $\mathcal P_i$ be the set of nearest-neighbour paths in $E_i$ from $A_i$ to $B_i$. Let $E^\circ$ be a finite edge set, $y$ a vertex and $Y$ a vertex set. Suppose that for every choice $P_i\in\mathcal P_i$, $i\le m$, the union $\bigcup_iP_i$ contains a path in $E^\circ$ from $y$ to $Y$. Then
+\[
+ \Reff(y,Y;E^\circ)\le m\sum_{i=1}^m\Reff(A_i,B_i;E_i).
+\]
+The same holds with $y$ replaced by a wired vertex set.
+\end{lemma}
+
+\begin{proof}
+Let $\theta_i$ be the unit current from $A_i$ to $B_i$ in $E_i$. It is acyclic, so it is a convex combination of simple paths from $A_i$ to $B_i$ in which the total weight of the paths through $e$ equals $|\theta_i(e)|$. Choose independent random paths $P_i$ with these laws, and, in each realization, a simple path $\gamma_*\subset E^\circ$ from $y$ to $Y$ inside $\bigcup_iP_i$ (by a fixed rule). Let $f$ be the expectation of the unit flow along $\gamma_*$; it is a unit flow in $E^\circ$ from $y$ to $Y$, and $|f(e)|\le\Pb(e\in\gamma_*)\le\sum_i|\theta_i(e)|$. By Cauchy--Schwarz and Thomson's principle, $\Reff(y,Y;E^\circ)\le\sum_ec_e^{-1}f(e)^2\le m\sum_i\sum_ec_e^{-1}\theta_i(e)^2=m\sum_i\Reff(A_i,B_i;E_i)$.
+\end{proof}
+
+\subsection{Planar crossings}
+
+\begin{lemma}\label{lem:planar}
+\begin{enumerate}
+\item[(i)] (Kesten~\cite[Proposition~2.2]{Kes82}.) Let each vertex of a rectangle $Q$ be declared good or bad. Either there is an LR crossing of $Q$ by good vertices, or there is a $*$-connected path (consecutive vertices at $\ell^\infty$-distance one) of bad vertices in $Q$ from the bottom side to the top side, and not both.
+\item[(ii)] An LR crossing and a TB crossing of the same rectangle share a vertex.
+\item[(iii)] Let $r\ge1$ and $Q_{\rm T}=[-4r,4r]\times[2r,4r]$, $Q_{\rm B}=[-4r,4r]\times[-4r,-2r]$, $Q_{\rm L}=[-4r,-2r]\times[-4r,4r]$, $Q_{\rm R}=[2r,4r]\times[-4r,4r]$. For any LR crossings $\gamma_{\rm T},\gamma_{\rm B}$ of $Q_{\rm T},Q_{\rm B}$ and TB crossings $\gamma_{\rm L},\gamma_{\rm R}$ of $Q_{\rm L},Q_{\rm R}$, the union $\Gamma=\gamma_{\rm T}\cup\gamma_{\rm R}\cup\gamma_{\rm B}\cup\gamma_{\rm L}$ is connected and every nearest-neighbour path from a vertex of $B(2r)$ to a vertex outside $B(4r)$ meets $\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is~\cite[Proposition~2.2]{Kes82} for the matching pair formed by $\Z^2$ and its $*$-lattice, with the four sides of $Q$ as the arcs $A_1,\dots,A_4$. (ii) follows from (i) by declaring the vertices of the LR crossing good and all others bad: the TB crossing is a $*$-path, so it contains a good vertex. (iii) $\gamma_{\rm T}$ contains an LR crossing of the square $[2r,4r]\times[2r,4r]$ (its piece from the last visit to $\{x=2r\}$ before the first visit to $\{x=4r\}$, which lies in $\{2r\le x\le4r\}$), and $\gamma_{\rm R}$ contains a TB crossing of the same square; by (ii) they meet. The other three corners are identical, so $\Gamma$ is connected. Let $\gamma$ be a path from $B(2r)$ to outside $B(4r)$, let $\sigma$ be its first time outside $B(4r)$ and $\varrho<\sigma$ its last time in $B(2r)$ before $\sigma$. Then $2r<|\gamma_j|\le4r$ for $\varrho<j<\sigma$, and $\gamma_{\sigma-1}$ lies on a side of the square $\{|x|=4r\}$, say $\{y=4r\}$. Let $\varrho'$ be the last time in $[\varrho,\sigma-1]$ at which $\gamma\notin Q_{\rm T}$, or $\varrho'=\varrho-1$ if there is none. In either case $\gamma$ restricted to $[\varrho'+1,\sigma-1]$ lies in $Q_{\rm T}$, starts on $\{y=2r\}$ and ends on $\{y=4r\}$, so it is a TB crossing of $Q_{\rm T}$ and meets $\gamma_{\rm T}$ by (ii).
+\end{proof}
+
+\section{Two couplings}\label{sec:coupling}
+
+\begin{lemma}[Pinned field and Dirichlet field]\label{lem:pinned}
+Let $N\ge2$ and let $\chi$ be the Dirichlet DGFF on $B(N)$. There is a coupling of $h$ and $\chi$ with
+\[
+ h=\chi-\chi(0)+\Xi\quad\text{on }B(N),
+\]
+where $\Xi$ is a centred Gaussian field independent of $\chi$, $\Xi_0=0$, and for every $\rho\in(0,1)$, $0\le\Var \Xi_x\le C_\rho$ for $x\in B(\rho N)$, with $C_\rho$ independent of $N$.
+\end{lemma}
+
+\begin{proof}
+It suffices to show that $\Sigma:=\Cov(h)-\Cov(\chi-\chi(0))$, restricted to $B(N)$, is positive semidefinite, and to bound its diagonal. For $K>N$ let $\chi^K$ be the Dirichlet DGFF on $B(K)$. By the Gibbs--Markov property $\chi^K=\chi'+\mathcal H$ on $B(N)$ with $\chi'\overset{d}{=}\chi$ independent of $\mathcal H$, so $\Cov(\chi^K-\chi^K(0))-\Cov(\chi-\chi(0))=\Cov(\mathcal H-\mathcal H(0))\succeq0$. By~\eqref{eq:green-a} and $a(0)=0$,
+\[
+ \begin{aligned}
+ &G_{B(K)}(x,y)-G_{B(K)}(x,0)-G_{B(K)}(0,y)+G_{B(K)}(0,0)\\
+ &\qquad=a(x)+a(y)-a(x-y)+\sum_{z}\big(H(x,z)-H(0,z)\big)\big(a(z-y)-a(z)\big),
+ \end{aligned}
+\]
+with $H=H^{B(K)}$; the sum tends to $0$ as $K\to\infty$ because $\sup_{z\in\partial B(K)}|a(z-y)-a(z)|\to0$. So $\Cov(\chi^K-\chi^K(0))\to\Cov(h)$ entrywise on $B(N)$, and the cone of positive semidefinite matrices is closed. Thus $\Xi$ with covariance $\Sigma$, independent of $\chi$, gives the coupling; $\Xi_0=0$ because $h_0=0$. For the diagonal, again by~\eqref{eq:green-a} with $H=H^{B(N)}$,
+\[
+ \Var(\chi_x-\chi_0)=2a(x)+\sum_z\big(H(x,z)-H(0,z)\big)\big(a(z-x)-a(z)\big).
+\]
+For $x\in B(\rho N)$ and $z\in\partial B(N)$ we have $|z|_2,|z-x|_2\in[(1-\rho)N,3N]$, so $|a(z-x)-a(z)|\le C_\rho$ by~\cite[Lemma~1.21]{Bis20}, and the sum is at most $2C_\rho$. Hence $\Var \Xi_x=2a(x)-\Var(\chi_x-\chi_0)=O_\rho(1)$.
+\end{proof}
+
+\begin{remark}\label{rem:num-pinned}
+The program \texttt{code/check\_pinned\_coupling.py} computes $\Var(\chi^K_x-\chi^K_0)-\Var(\chi^N_x-\chi^N_0)$ by spectral sums in double precision for $K=16N$, $N\in\{8,16,32,64,128\}$ and $x\in B(\rho N)$. This quantity is the variance of the remainder in the proof above at finite $K$, and it increases to $\Var \Xi_x$. The output (\texttt{data/pinned\_coupling.txt}) is nonnegative up to rounding. For $\rho=1/2$ its maximum is $0.234$, $0.265$, $0.283$, $0.292$, $0.298$ for the five values of $N$. For $\rho=0.9$ the maximum grows from $0.93$ to $1.46$ as the largest sampled point approaches the fraction $0.9$ of the box.
+\end{remark}
+
+\begin{lemma}[Two meshes]\label{lem:mesh}
+Let $M\ge2$ and $r\ge1$ be integers, $\Lambda'=B(rM-1)$, and let $\chi'$ be the Dirichlet DGFF on $\Lambda'$. There is a Dirichlet DGFF $G$ on the coarse box $B(M-1)$, a linear function of $\chi'$, such that the following holds. Fix $\rho\in(0,1)$ and integers $k_2>k_1\ge1$; for coarse $z$ with $rz+B(k_2r)\subset B(\rho rM)$ let $\chi'_z$ be the Dirichlet component of $\chi'$ in $\Lambda_z=rz+B(k_2r)$ and $H_z=\chi'-\chi'_z$ on $\Lambda_z$. Then
+\[
+ \Var\big(H_z(x)-G(z)\big)\le C\qquad\text{for all such $z$ and all }x\in rz+B(k_1r),
+\]
+with $C$ depending only on $\rho,k_1,k_2$.
+\end{lemma}
+
+\begin{proof}
+Triangulate each unit square of $\Z^2$ by its south-west to north-east diagonal, and likewise each square of the coarse lattice $r\Z^2$. For a function $f$ on $\Z^2$ vanishing off a finite set, let $\bar f$ be its continuous piecewise affine interpolation. On the triangle with vertices $(0,0),(s,0),(s,s)$ the gradient of $\bar f$ is $s^{-1}(f(s,0)-f(0,0),f(s,s)-f(s,0))$ and its area is $s^2/2$, so $\int|\nabla\bar f|^2$ over it is half the sum of the squared differences along its two legs, for every mesh size $s$; the same holds for the other half of the square. Each lattice edge lies on two squares, hence
+\[
+ \int_{\R^2}|\nabla\bar f|^2=\sum_{\text{edges of the lattice}}(\nabla f)^2
+\]
+on both meshes. A coarse affine function on a coarse triangle is affine on each fine triangle inside it, because the fine diagonals along the coarse diagonal lie on it. So if $\mathsf{I}g$ denotes the restriction to $\Z^2$ of the coarse interpolation of a coarse function $g$ vanishing off $B(M-1)$, then $\mathsf{I}g$ vanishes off $\Lambda'$ and $\mathcal E_f(\mathsf{I}g)=\mathcal E_c(g)$, where $\mathcal E_f,\mathcal E_c$ are the lattice Dirichlet energies on the two lattices. In matrix form $\mathsf{I}^{\mathsf T}L_f\mathsf{I}=L_c$ for the two Dirichlet Laplacians.
+
+The law of $\chi'$ is the standard Gaussian measure of the Euclidean space $(\R^{\Lambda'},\langle f,f'\rangle=\frac14f^{\mathsf T}L_ff')$. Let $\Pi$ be the orthogonal projection onto $\{\mathsf{I}g\}$ in this inner product and define $G$ by $\Pi\chi'=\mathsf{I}G$, that is $G=L_c^{-1}\mathsf{I}^{\mathsf T}L_f\chi'$. Then $\Cov G=4L_c^{-1}\mathsf{I}^{\mathsf T}L_fL_f^{-1}L_f\mathsf{I}L_c^{-1}=4L_c^{-1}$, which is the Green function of the coarse box, so $G$ is a Dirichlet DGFF on $B(M-1)$, and $Y=\chi'-\mathsf{I}G$ is independent of $G$ because $\Cov(Y,G)=4(\mathsf{I}-\mathsf{I}L_c^{-1}\mathsf{I}^{\mathsf T}L_f\mathsf{I})L_c^{-1}=0$.
+
+Fix $z$, $x$ as in the statement and write $H_z(x)=\sum_wH^{\Lambda_z}(x,w)\chi'(w)=V+\ell(Y)$ with $V=\sum_wH^{\Lambda_z}(x,w)(\mathsf{I}G)(w)$ and $\ell(Y)=\sum_wH^{\Lambda_z}(x,w)Y(w)$, which are independent. The points $w\in\partial \Lambda_z$ lie in coarse triangles whose vertices $z''$ satisfy $|z''-z|\le k_2+2$, so $V$ is a convex combination of such values $G(z'')$. By Lemma~\ref{lem:green} on the coarse box, all covariances among these $G(z'')$ and $G(z)$ equal $g_0\log M+O(1)$; therefore $\Var V$, $\Var G(z)$ and $\Cov(V,G(z))$ are $g_0\log M+O(1)$ and $\Var(V-G(z))=O(1)$. By Lemma~\ref{lem:green} on $\Lambda'$ and on $\Lambda_z$, $\Var H_z(x)=G_{\Lambda'}(x,x)-G_{\Lambda_z}(x,x)=g_0\log M+O(1)$, so $\Var\ell(Y)=\Var H_z(x)-\Var V=O(1)$. Hence $\Var(H_z(x)-G(z))\le2\Var(V-G(z))+2\Var\ell(Y)=O(1)$.
+\end{proof}
+
+\begin{remark}\label{rem:num-mesh}
+Two programs check the finite statements in this proof. The identity $\mathsf{I}^{\mathsf T}L_f\mathsf{I}=L_c$ was verified in exact integer arithmetic for 16 pairs of coarse and fine meshes (21{,}956 matrix entries) by \texttt{code/check\_fixed\_origin.py} (output \texttt{data/nested\_mesh.txt}). It was also verified for 12 further pairs by \texttt{code/check\_mesh\_coupling.py}. The latter program also evaluates $\Var(H_z(x)-G(z))$ in floating point from exact spectral formulas, at the coarse site $z=(\lfloor L/4\rfloor,-\lfloor L/8\rfloor)$, for coarse radii $L\in\{8,16,32,64,128\}$, refinements $r\in\{2,4\}$, local boxes $\Lambda_z$ of radius $2r$ and $4r$, and $x\in rz+\{-r,0,r\}^2$. The values lie in $[1.52,2.04]$ and do not grow with the coarse radius (\texttt{data/mesh\_coupling.tsv}).
+\end{remark}
+
+\section{Resistance and mass in Dirichlet fields}\label{sec:resistance}
+
+Throughout this section $\varphi$ or $\chi$ denotes a Dirichlet DGFF on a box, and resistances are computed with the conductances $c^\varphi$.
+
+\begin{proposition}[Rectangle moments]\label{prop:rect}
+Fix $p>0$, $K_1\ge1$ and $K_2\ge2$. There is $C$ such that the following holds for all integers $s\ge1$. Let $\Lambda=B_v(N)$ with $N\le K_2s$, let $\varphi$ be the Dirichlet DGFF on $\Lambda$, and let $Q$ be a rectangle with side lengths in $[s,K_1s]$ whose $\ell^\infty$-distance to $\Z^2\setminus\Lambda$ is at least $s$. Then
+\[
+ \E\big[\Reff^\varphi_{\rm LR}(Q)^p\big]\le Ce^{C\sqrt{\log s}},
+\]
+and the same holds for $\Reff^\varphi_{\rm TB}(Q)$. In particular $\Pb(\Reff^\varphi_{\rm LR}(Q)>e^{D\sqrt{\ell}})\le C'e^{-(D-C')\sqrt{\ell}}$ for all $D>0$ and $\ell\ge\log s$, with $C'$ the constant for $p=1$.
+\end{proposition}
+
+\begin{proof}
+By symmetry we treat LR crossings and assume $Q=[0,w_1]\times[0,w_2]$. Write $l=\log s$. Let $\Reff_{\rm st}$ be the resistance of the straight horizontal segment $\{y=0\}$ of $Q$; then $\Reff^\varphi_{\rm LR}(Q)\le\Reff_{\rm st}$ and, since $\Var\varphi_x\le g_0\log(2N)+C$ by Lemma~\ref{lem:green}, for every $p'>0$
+\begin{equation}\label{eq:straight}
+ \E\Reff_{\rm st}^{p'}\le w_1^{\max(p',1)}\max_{e}\E e^{-p'\beta(\varphi_x+\varphi_y)}\le s^{C(p')}.
+\end{equation}
+This proves the claim for $s$ below any fixed $s_1$. For $s\ge s_1$ let $k=\lceil e^{\sqrt l}\rceil$, $N_c=\lfloor s/(4k)\rfloor$ and $\varsigma=2N_c$; for $s_1$ large, $N_c$ exceeds any prescribed constant.
+
+\emph{Cells.} For $v\in \varsigma\Z^2$ let $H(v)=v+([-4N_c,4N_c]\times[-N_c,N_c])$, $V(v)=v+([-N_c,N_c]\times[-4N_c,4N_c])$, $\Lambda_v=B_v(32N_c)$, and let $\varphi_v$ be the Dirichlet component of $\varphi$ in $\Lambda_v$. Call $v$ \emph{bad} if $\Reff^{\varphi_v}_{\rm LR}(H(v))>e^{D_q\sqrt{\log \varsigma}}$ or $\Reff^{\varphi_v}_{\rm TB}(V(v))>e^{D_q\sqrt{\log \varsigma}}$. By~\cite[Proposition~4.11]{BDG} (applied with $N=N_c$, $M=32N_c\ge16N_c$ and $H(v)-v\subset B(M/2)$; its conventions for $B(4N,N)$ and for the Dirichlet field agree with ours), there are $c_3>0$ and $C_6$ such that $\Pb(\Reff^{\varphi_v}_{\rm LR}(H(v))\le C_6e^{\hat c\log\log M})\ge c_3$ once $N_c\ge N_1$. The function $\log\Reff^{\varphi_v}_{\rm LR}(H(v))$ is $2\beta$-Lipschitz in the sup norm of $\varphi_v$~\cite[Lemma~4.15]{BDG}, and $\Var\varphi_v\le g_0\log(64N_c)+C$. Lemma~\ref{lem:gauss}(ii) therefore puts its mean within $O(\sqrt{\log \varsigma})$ of the $c_3$-quantile, and gives $\Pb(\Reff^{\varphi_v}_{\rm LR}(H(v))>e^{D\sqrt{\log \varsigma}})\le2e^{-cD^2}$ for $D$ large. The same holds for $V(v)$ by rotation. Given $q>0$ we may therefore choose $D_q$ so that $\Pb(v\text{ bad})\le q$ for all large $s$. Badness of $v$ depends only on $\varphi_v$. If $v\ne v'$ have the same colour $(v/\varsigma\bmod 40)\in(\Z/40\Z)^2$, then $|v-v'|\ge40\varsigma$ and $\Lambda_v,\Lambda_{v'}$ are at distance at least $8\varsigma\ge2$, so the corresponding $\varphi_v$ are independent.
+
+\emph{A good chain.} Let the corridor be the grid of centres $v=(i\varsigma,j\varsigma)$ with $0\le i\le I=\lceil w_1/\varsigma\rceil$ and $2\le j\le\lfloor w_2/\varsigma\rfloor-2$; it has at most $Ck$ columns and at least $k$ rows. All sets $\Lambda_v$ lie in $\Lambda$, since $17\varsigma<s$. If the corridor has no LR crossing by good centres (nearest neighbours in $\varsigma\Z^2$), Lemma~\ref{lem:planar}(i) gives a self-avoiding $*$-path of bad centres meeting every row, so of length at least $k$. A given self-avoiding $*$-path of $n$ centres contains at least $n/1600$ centres of one colour, which are bad independently, so it is bad with probability at most $q^{n/1600}$. There are at most $(I+1)8^n$ such paths starting in the bottom row. Choosing $q$ with $8q^{1/1600}\le1/2$, the probability of no good chain is at most $\sum_{n\ge k}Ck\,2^{-n}\le Ck2^{-k}$.
+
+\emph{Geometry of a good chain.} Let $v^0,\dots,v^n$ be a good chain from column $0$ to column $I$, and choose any LR crossing of each $H(v^i)$ and any TB crossing of each $V(v^i)$. By Lemma~\ref{lem:planar}(ii) the two choices at the same centre meet (both cross the square $v+[-N_c,N_c]^2$). If $v^{i+1}=v^i+(\varsigma,0)$, the strip of $V(v^{i+1})$ has $x$-range $v^i_1+[N_c,3N_c]\subset v^i_1+[-4N_c,4N_c]$, so the TB crossing of $V(v^{i+1})$ and the LR crossing of $H(v^i)$ both cross the rectangle $(v^i_1+[N_c,3N_c])\times(v^i_2+[-N_c,N_c])$ and meet. Vertical steps are symmetric. The union of the chosen paths is therefore connected. It contains a vertex with $x\le0$ and one with $x\ge w_1$, and all its vertices have $y\in[0,w_2]$. Its piece between the last visit to $\{x\le0\}$ and the next visit to $\{x\ge w_1\}$ is an LR crossing of $Q$. Lemma~\ref{lem:glue}, with $m\le2(n+1)\le Ck^2$ families, gives on this event
+\[
+ \Reff^\varphi_{\rm LR}(Q)\le Ck^4\max_{\text{chosen }v}\max\{\Reff^\varphi_{\rm LR}(H(v)),\Reff^\varphi_{\rm TB}(V(v))\}.
+\]
+
+\emph{Transfer to $\varphi$.} On $\Lambda_v$ write $\varphi=\varphi_v+\mathcal H_v$. By Lemma~\ref{lem:compare}(ii),
+$\Reff^\varphi_{\rm LR}(H(v))\le\Reff^{\varphi_v}_{\rm LR}(H(v))e^{2\beta X_1+2\beta X_2}$ with $X_1=\max_v|\mathcal H_v(v)|$ and $X_2=\max_{v,x}|\mathcal H_v(x)-\mathcal H_v(v)|$, the maxima over corridor centres and $x\in B_v(4N_c)$; the same holds for $V(v)$. By Lemma~\ref{lem:green}, $\Var\mathcal H_v(v)=G_\Lambda(v,v)-G_{\Lambda_v}(v,v)\le g_0\log(s/\varsigma)+C\le C\sqrt l$. By independence of $\varphi_v$ and $\mathcal H_v$ and Lemma~\ref{lem:green} (third claim for $\Lambda$, first for $\Lambda_v$), $\Var(\mathcal H_v(x)-\mathcal H_v(v))=\Var(\varphi_x-\varphi_v)-\Var(\varphi_v(x)-\varphi_v(v))\le C$. A union of moment generating functions over the at most $Ck^2$ centres gives $\E e^{\mu X_1}\le e^{C_\mu\sqrt l}$, and Lemma~\ref{lem:gauss}(i) with $n\le Cs^2$ gives $\E e^{\mu X_2}\le e^{C_\mu\sqrt l}$.
+
+\emph{Conclusion.} On the good-chain event $\Reff^\varphi_{\rm LR}(Q)\le Ck^4e^{D_q\sqrt l}e^{2\beta(X_1+X_2)}$, whose $p$-th moment is at most $e^{C\sqrt l}$ by Cauchy--Schwarz. On the complement, $\E[\Reff^p;\text{no good chain}]\le(\E\Reff_{\rm st}^{2p})^{1/2}(Ck2^{-k})^{1/2}\le s^{C}k2^{-k/2}\le1$ for $s\ge s_1$, by~\eqref{eq:straight} and $k\ge e^{\sqrt{\log s}}$. The last assertion follows from Markov's inequality.
+\end{proof}
+
+\subsection{Arms}\label{sec:arms}
+Fix $y\in\Z^2$ and an integer $r\ge1$; let $s_I=2^I$ with $r/2<s_I\le r$. The \emph{arm of length $r$ at $y$} consists of the following families (all coordinates relative to $y$): the three edges $\{0,(1,0)\}$, $\{(1,0),(1,1)\}$, $\{(1,0),(1,-1)\}$; for each dyadic $s<s_I$, LR crossings of $H_s=[s,4s]\times[-s,s]$ and TB crossings of $V_s=[2s,4s]\times[-2s,2s]$; and LR crossings of $H_*=[s_I,6r]\times[-s_I,s_I]$. Write $H_{s_I}:=H_*$.
+
+\begin{lemma}[Arm geometry]\label{lem:armgeo}
+For any choice of one path from each family of the arm at $y$, the union contains a path from $y$ to a vertex $y+(6r,\cdot)$. All families lie in $B_y(6r)$, and there are at most $2\log_2r+5\le3\log r+5$ of them.
+\end{lemma}
+
+\begin{proof}
+The three edges join $y$ to the left side of $H_1$. For $s<s_I$, the LR crossing of $H_s$ contains an LR crossing of $[2s,4s]\times[-s,s]$, which meets the TB crossing of $V_s$ restricted to the same rectangle (Lemma~\ref{lem:planar}(ii)). The TB crossing of $V_s$ and the LR crossing of $H_{2s}$ both cross $[2s,4s]\times[-2s,2s]$, so they meet. The LR crossing of $H_*$ ends at relative abscissa $6r$.
+\end{proof}
+
+For each family at scale $s$ let $\Lambda_s=B_y(32s)$ for $s<s_I$ and $\Lambda_{s_I}=B_y(32r)$; the three edges are assigned scale $1$. For a Dirichlet DGFF $\chi$ on a box containing $B_y(32r)$, let $\varphi_s$ be the Dirichlet component of $\chi$ in $\Lambda_s$, $\mathcal H_s=\chi-\varphi_s$, $M_s=\mathcal H_s(y)$, $v_s=\Var M_s$, and $\Delta_s=\max_{x}|\mathcal H_s(x)-M_s|$ over the vertices $x$ of the families at scale $s$. Each family $i$ at scale $s$ has resistance $\Reff_i(\chi)$ (the crossing resistance of its rectangle, or the edge resistance). By Lemma~\ref{lem:compare}(ii),
+\begin{equation}\label{eq:arm-transfer}
+ \Reff_i(\chi)\le\Reff_i(\varphi_s)\,e^{-2\beta M_s+2\beta\Delta_s}.
+\end{equation}
+Each rectangle of scale $s$ satisfies the hypotheses of Proposition~\ref{prop:rect} with $s$ (or $r$ for $H_*$) as the scale and $K_1=6$, $K_2=32$. Lemma~\ref{lem:green} gives $\Var(\mathcal H_s(x)-M_s)\le C$, as in the proof of Proposition~\ref{prop:rect}. Since $M_s=E[\chi_y\mid\chi_w,w\notin\Lambda_s]$, we have $\Cov(M_s,\chi_y)=v_s$. Define the \emph{arm resistance} $\mathcal A_y=\sum_i\Reff_i(\chi)$, a sum over the families of the arm.
+
+\begin{lemma}[Arm at a high point]\label{lem:arm-high}
+Let $\chi$ be a Dirichlet DGFF on a box containing $B_y(32r)$ with $\sigma_y^2:=\Var\chi_y\le C_*\log r$, and let $l=\log r$. Let $t\ge2\varrho_0\sigma_y^2$ for some $\varrho_0>0$, and assume $\Pb(\chi_y\ge t)\ge r^{-3}$. Then for $D\ge1$ and $r\ge r_0(\beta,C_*,\varrho_0)$,
+\[
+ \Pb\big(\mathcal A_y>e^{(1+4\beta)D\sqrt l+\log(4l)}\,,\ \chi_y\ge t\big)\le\Big(Cle^{-(D-C)\sqrt l}+Cle^{-4\varrho_0D\sqrt l}+Cr^{6}e^{-D^2l/C}\Big)\Pb(\chi_y\ge t).
+\]
+\end{lemma}
+
+\begin{proof}
+If $\Reff_i(\varphi_s)\le e^{D\sqrt l}$ for all $i$, $M_s\ge-D\sqrt l$ and $\Delta_s\le D\sqrt l$ for all $s$, then~\eqref{eq:arm-transfer} and Lemma~\ref{lem:armgeo} give $\mathcal A_y\le(3l+5)e^{(1+4\beta)D\sqrt l}$. We bound the three failure events jointly with $\{\chi_y\ge t\}$. (1) The event $\{\Reff_i(\varphi_s)>e^{D\sqrt l}\}$ is decreasing in $\varphi_s$, and $\Cov(\chi_y,\varphi_s(x))=G_{\Lambda_s}(y,x)\ge0$. Lemma~\ref{lem:gauss}(iii) and Proposition~\ref{prop:rect} bound its joint probability by $e^{-(D-C)\sqrt l}\Pb(\chi_y\ge t)$; for the three edges use Gaussian tails directly. (2) Given $\chi_y=b\ge t$, $M_s$ is Gaussian with mean $bv_s/\sigma_y^2\ge2\varrho_0v_s$ and variance at most $v_s$. If $v_s>0$, then $\Pb(M_s<-x\mid\chi_y=b)\le\exp(-(x+2\varrho_0v_s)^2/(2v_s))\le e^{-4\varrho_0x}$, because $(x+2\varrho_0v_s)^2\ge8\varrho_0xv_s$. Integrate over $b\ge t$ and sum over the at most $2l$ scales. (3) $\Delta_s$ is a maximum of at most $Cr^2$ centred Gaussians of variance at most $C$ for each of $O(l)$ scales, so $\Pb(\max_s\Delta_s>D\sqrt l)\le Cr^3e^{-D^2l/C}\le Cr^{6}e^{-D^2l/C}\Pb(\chi_y\ge t)$, using $\Pb(\chi_y\ge t)\ge r^{-3}$.
+\end{proof}
+
+\begin{lemma}[Annular capacity]\label{lem:cap}
+Let $R\ge2$ and let $\chi$ be the Dirichlet DGFF on $B(64R)$. Then $\E\,\capa^\chi(B(\lfloor R/2\rfloor),Z_R)\le e^{C\sqrt{\log R}}$.
+\end{lemma}
+
+\begin{proof}
+Let $S_1=[\lfloor R/2\rfloor,R+1]\times[-R-1,R+1]$ and let $S_2,S_3,S_4$ be its rotations by multiples of $\pi/2$ about $0$. Let $V_1$ be the voltage minimizing the energy in $S_1$ with $V_1=1$ on $\{x=\lfloor R/2\rfloor\}$ and $V_1=0$ on $\{x=R+1\}$, extended by $1$ to $\{x<\lfloor R/2\rfloor\}$; define $V_2,V_3,V_4$ by rotation. Then $V=\min_iV_i$ equals $1$ on $B(\lfloor R/2\rfloor)$ and $0$ on $Z_R$. Since $|\min_ia_i-\min_ib_i|\le\max_i|a_i-b_i|$, the energy of $V$ is at most the sum of the energies of the $V_i$ in the $S_i$. Each of these is the conductance $\mathcal C_i$ between the two long sides of $S_i$. Hence $\capa^\chi(B(\lfloor R/2\rfloor),Z_R)\le\sum_i\mathcal C_i$.
+
+Consider $S_1$; the others are symmetric. By planar duality, the conductance between two opposite sides of a rectangle with conductances $c_e$ equals the effective resistance between the other two sides of the dual rectangle with conductances $1/c_e$, the two exterior dual faces being wired. Write $S_1=[a,b]\times[c,d]$ with $a=\lfloor R/2\rfloor$, $b=R+1$, $c=-R-1$, $d=R+1$. The primal edges inside the two wired sides carry no current and are discarded. Identify each dual vertex (an interior face, or a cell of the exterior face below or above $S_1$) with the lattice point at its south-west corner. The dual network then becomes the rectangle $S_1^*=[a,b-1]\times[c-1,d]$ with its nearest-neighbour edges and with its bottom and top rows wired, and the dual of the primal edge $\{x,x+e_1\}$ (resp.\ $\{x,x+e_2\}$ with $a<x_1<b$) becomes $\{x-e_2,x\}$ (resp.\ $\{x-e_1,x\}$). Compare $1/c^\chi_{\{x,x+e_1\}}=e^{-\beta(\chi_x+\chi_{x+e_1})}$ with $c^{-\chi}_{\{x-e_2,x\}}=e^{-\beta(\chi_{x-e_2}+\chi_x)}$. Their ratio is at least $e^{-2\beta\Delta}$, where $\Delta$ is the maximal absolute nearest-neighbour increment of $\chi$ in $B(R+3)$, and likewise for vertical primal edges. Hence $\mathcal C_1\le e^{2\beta\Delta}\Reff^{-\chi}_{\rm TB}(S_1^*)$, and $-\chi$ has the law of $\chi$. The sides of $S_1^*$ have lengths in $[R/2,4R]$ and its distance to $\Z^2\setminus B(64R)$ exceeds $60R$. Proposition~\ref{prop:rect} with $s=\lfloor R/2\rfloor$, $K_1=12$, $K_2=192$ and Lemma~\ref{lem:gauss}(i) for $\Delta$ (whose summands have variance at most $2a(e_1)$ by Lemma~\ref{lem:green}) give, by Cauchy--Schwarz, $\E\mathcal C_1\le e^{C\sqrt{\log R}}$.
+\end{proof}
+
+\begin{remark}\label{rem:num-dual}
+The program \texttt{code/check\_dual\_moments.py} verifies in exact rational arithmetic, on 64 rectangles with random rational conductances, that the top-to-bottom conductance of the primal rectangle $[0,m]\times[0,n]$ times the left-to-right conductance of its dual rectangle $[-1,m]\times[0,n-1]$ (the rotated form of the duality used in Lemma~\ref{lem:cap}) equals $1$. It also verifies that all 3{,}600 entries of the killed Green functions it computes are bounded by their column diagonals, as in Lemma~\ref{lem:greenfn}(i) (\texttt{data/dual\_moments.txt}). The program \texttt{code/check\_multiscale.py} verifies the following instances of Lemma~\ref{lem:planar} exhaustively. On all 73{,}744 good/bad configurations of the $2\times2$, $3\times4$, $4\times3$ and $4\times4$ grids, exactly one of the two alternatives in Lemma~\ref{lem:planar}(i) occurs. Every simple LR crossing of the rectangle $[-2,2]\times[-1,1]$ meets every TB crossing of $[d-1,d+1]\times[-2,2]$ for $d\in\{-1,0,1\}$, and the analogous statement holds for three dyadic connector rectangles (\texttt{data/multiscale\_geometry.txt}).
+\end{remark}
+
+\subsection{Cells with accessible mass}
+
+\begin{proposition}[Accessible mass]\label{prop:cell}
+For every $\eta\in(0,1)$ there are $D=D(\beta,\eta)$ and $r_0$ such that the following holds for $r\ge r_0$. Let $\chi$ be the Dirichlet DGFF on $B(64r)$ and $l=\log r$. With probability at least $1-\eta$ there is a set $A\subset B(r)$ with
+\begin{enumerate}
+\item[(i)] $\pi^\chi(A)\ge r^\psi e^{-D\sqrt l}$;
+\item[(ii)] for every $y\in A$ and every nearest-neighbour path $\gamma$ from a vertex of $B(r)$ to a vertex outside $B(5r)$, $\Reff^\chi\big(y,\gamma\cap B(8r);E_{B(8r)}\big)\le e^{D\sqrt l}$, where $E_{B(8r)}$ is the set of edges with both endpoints in $B(8r)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Connection.} Let $\mathcal C$ be the event that the four rectangles of Lemma~\ref{lem:planar}(iii) have long-way resistances at most $e^{D_1\sqrt l}$ in $\chi$. These rectangles have sides $2r$ and $8r$ and lie at distance $60r$ from $\Z^2\setminus B(64r)$, so Proposition~\ref{prop:rect} with $s=2r$ gives $\Pb(\mathcal C^c)\le Ce^{-(D_1-C)\sqrt l}$. Suppose $y\in B(r)$ and its arm of length $r$ has $\mathcal A_y\le e^{D_2\sqrt l}$. By Lemma~\ref{lem:armgeo} the union of any choice of arm paths contains a path from $y$ to outside $B(4r)$. By Lemma~\ref{lem:planar}(iii) such a path meets the union $\Gamma$ of any choice of the four circuit crossings, $\Gamma$ is connected, and $\Gamma$ meets $\gamma$. All these paths lie in $B(7r)$. Lemma~\ref{lem:glue} with terminal set $\gamma\cap B(8r)$ then gives on $\mathcal C$
+\begin{equation}\label{eq:cell-conn}
+ \Reff^\chi(y,\gamma\cap B(8r);E_{B(8r)})\le(3l+9)\big(\mathcal A_y+4e^{D_1\sqrt l}\big).
+\end{equation}
+Let $\mathcal I$ be the event that all nearest-neighbour increments of $\chi$ in $B(r+1)$ are at most $\sqrt l$ in absolute value times a constant $D_3$; by Lemma~\ref{lem:gauss}(i), $\Pb(\mathcal I^c)\le Cr^2e^{-D_3^2l/C}\to0$. On $\mathcal I$, $\pi^\chi(y)\ge e^{2\beta\chi_y-\beta D_3\sqrt l}$. For $v\in B(r)$ the box $B_v(32r)\subset B(64r)$ and $\Var\chi_v\le g_0\log(128r)+C$, so Lemma~\ref{lem:arm-high} applies with $C_*=2g_0$.
+
+\emph{Case $\lambda<1$.} Let $\zeta$ be the Dirichlet component of $\chi$ in $B(r)$ and $J=\chi-\zeta$ on $B(r)$, independent of $\zeta$. For $v\in B(r/2)$, Lemma~\ref{lem:green} gives $\Var\zeta_v=g_0l+O(1)$, $\Var\chi_v=g_0l+O(1)$ and $\Var J_v\le C$. Let $b=\lambda\tilde m_r$ with $\tilde m_r=2\sqrt{g_0}\,l$ and $\mathsf A=\{v\in B(\lfloor r/2\rfloor):\zeta_v\in(b,b+1)\}$. By~\cite[Theorem~3.12]{BDG} with $\alpha_N=\lambda$ there are $c,\kappa>0$ such that $\Pb(|\mathsf A|\le\delta\E|\mathsf A|)\le c\delta^\kappa$ for fixed $\delta>0$ and large $r$. We choose $\delta$ with $c\delta^\kappa\le\eta/4$. Since $b^2/(2g_0l)=2\lambda^2l$, the Gaussian density gives $\E|\mathsf A|\ge cr^{2-2\lambda^2}l^{-1/2}$. Let $\mathsf A'=\{v\in\mathsf A:J_v\ge-D_4\}$. By independence, $\E|\mathsf A\setminus\mathsf A'|\le e^{-D_4^2/C}\E|\mathsf A|$, so $\Pb(|\mathsf A\setminus\mathsf A'|\ge\delta\E|\mathsf A|/4)\le\eta/4$ for $D_4$ large. Every $v\in\mathsf A'$ has $\chi_v\ge t:=b-D_4$. We have $t\ge\lambda\sqrt{g_0}\,l\ge2\varrho_0\Var\chi_v$ with $\varrho_0=\lambda/(4\sqrt{g_0})$ for large $r$, and $\Pb(\chi_v\ge t)\ge r^{-3}$. Lemma~\ref{lem:arm-high} with $D=D_2/(2+4\beta)$ bounds the expected number of $v\in B(r/2)$ with $\chi_v\ge t$ and $\mathcal A_v>e^{D_2\sqrt l}$ by $\varepsilon_r\sum_{v\in B(r/2)}\Pb(\chi_v\ge t)$, where $\varepsilon_r\to0$ for $D_2$ large. Mills' ratio gives $\Pb(\chi_v\ge t)\le Cl^{-1/2}r^{-2\lambda^2}$, so this sum is at most $C\E|\mathsf A|$. By Markov's inequality, with probability at least $1-\eta/4$ for large $r$, at most $\delta\E|\mathsf A|/4$ points of $\mathsf A'$ have a bad arm. Let $A$ be the set of the remaining points of $\mathsf A'$. On the intersection of these events with $\mathcal C\cap\mathcal I$, which has probability at least $1-\eta$ for large $r$, $|A|\ge\delta\E|\mathsf A|/2$. Hence
+\[
+ \pi^\chi(A)\ge\tfrac\delta2\E|\mathsf A|\,e^{2\beta t-\beta D_3\sqrt l}\ge c\,r^{2-2\lambda^2}l^{-1/2}r^{4\lambda^2}e^{-2\beta D_4-\beta D_3\sqrt l}\ge r^{\psi}e^{-D\sqrt l},
+\]
+using $2\beta b=4\lambda^2l$, and (ii) holds by~\eqref{eq:cell-conn}.
+
+\emph{Case $\lambda\ge1$.} Let $\zeta,J$ be as before. By the tightness of the centred maximum of the DGFF, proved by Bramson and Zeitouni~\cite{BZ12} (see~\cite[(3.51)]{BDG}), there is $\Lambda_\eta$ such that $\max_{B(r)}\zeta\ge2\sqrt{g_0}\,l-\sqrt{g_0}\log l-\Lambda_\eta$ with probability at least $1-\eta/4$ for large $r$. Let $v_*$ be the lexicographically first maximizer of $\zeta$ on $B(r)$. Given $\zeta$, the variable $J_{v_*}$ is centred Gaussian with variance at most $g_0\log(128r)+C\le2g_0l$, so $J_{v_*}\ge-D_5\sqrt l$ with probability at least $1-\eta/4$ for $D_5$ large. Hence $\max_{B(r)}\chi\ge t:=2\sqrt{g_0}\,l-(D_5+1)\sqrt l$ with probability at least $1-\eta/2$. For $v\in B(r)$ we have $g_0l-C\le\Var\chi_v\le g_0l+C$, so $t\ge2\varrho_0\Var\chi_v$ with $\varrho_0=1/(2\sqrt{g_0})$ and $\Pb(\chi_v\ge t)\ge r^{-3}$ for large $r$. Moreover
+\[
+ \sum_{v\in B(r)}\Pb(\chi_v\ge t)\le9r^2\exp\Big(-\frac{t^2}{2(g_0l+C)}\Big)\le C\exp\Big(\frac{2(D_5+1)}{\sqrt{g_0}}\sqrt l\Big).
+\]
+Apply Lemma~\ref{lem:arm-high} with $D=D_2/(2+4\beta)$ and $D_2$ so large that $\min\{D-C,4\varrho_0D\}>2(D_5+1)/\sqrt{g_0}+1$. The expected number of $v\in B(r)$ with $\chi_v\ge t$ and $\mathcal A_v>e^{D_2\sqrt l}$ then tends to $0$. On the intersection of the events above with $\mathcal C\cap\mathcal I$, which has probability at least $1-\eta$ for large $r$, the point $y$ maximizing $\chi$ over $B(r)$ satisfies $\chi_y\ge t$ and $\mathcal A_y\le e^{D_2\sqrt l}$. Let $A=\{y\}$. Then $\pi^\chi(A)\ge e^{2\beta t-\beta D_3\sqrt l}=r^{4\lambda}e^{-\beta(2D_5+2+D_3)\sqrt l}$, using $2\beta\cdot2\sqrt{g_0}=4\lambda$, and $\psi=4\lambda$. Again (ii) holds by~\eqref{eq:cell-conn}.
+\end{proof}
+
+\begin{remark}
+In the case $\lambda\ge1$ one may instead use a site of $B(r/2)$ where $\zeta$ is within $O(1)$ of its maximum over $B(r)$. Such a site exists with probability close to one by the convergence of the extremal process of Biskup and Louidor~\cite[Theorem~2.1]{BL20}, whose limiting intensity measure charges every non-empty open set~\cite[Theorem~2.1(3)]{BL20} (see also~\cite[Theorem~1.1]{BL16} for the square and~\cite[Exercise~10.16]{Bis20}). Then $\Var J$ is bounded at that site and the threshold $t$ can be taken within $O(\log l)$ of $2\sqrt{g_0}\,l$. The argument above avoids this input because Lemma~\ref{lem:arm-high} tolerates thresholds $O(\sqrt l)$ below the maximum.
+\end{remark}
+
+\section{Slow exits}\label{sec:slow}
+
+For $R\ge1$ let $\Theta_R=\sum_{y\in B(R)}\pi_h(y)\Reff^h(y,Z_R)$. By Lemma~\ref{lem:greenfn}(i), $E^x_h\tau_R\le\Theta_R$ for every $x\in B(R)$.
+
+\begin{proposition}\label{prop:theta}
+For every $p\in(0,1]$ there is $C$ such that $\E[\Theta_R^p]\le R^{2+2p^2\lambda^2}e^{C\sqrt{\log R}}$ for all $R\ge2$. In particular $\E[\Theta_R^{p_*}]\le R^{p_*\psi}e^{C\sqrt{\log R}}$.
+\end{proposition}
+
+\begin{proof}
+Let $L=\log R$ and let $\chi$ be the Dirichlet DGFF on $B(64R)$; by Lemma~\ref{lem:pinned} couple $h=\chi-\chi(0)+\Xi$ on $B(64R)$ with $\Var \Xi\le C$ on $B(R+1)$. By Lemma~\ref{lem:compare}(iii) and~(ii), $\pi_h(y)\Reff^h(y,Z_R)=\pi^{\chi+\Xi}(y)\Reff^{\chi+\Xi}(y,Z_R)\le e^{4\beta\max_{B(R+1)}|\Xi|}\pi^\chi(y)\Reff^\chi(y,Z_R)$. Since $\Xi$ is independent of $\chi$ and $\E e^{4p\beta\max|\Xi|}\le e^{C\sqrt L}$ by Lemma~\ref{lem:gauss}(i), and $(\sum x_i)^p\le\sum x_i^p$, it suffices to show for $y\in B(R)$ and $y'\sim y$ that
+\begin{equation}\label{eq:tilt-goal}
+ \E\big[e^{\theta X}\Reff^\chi(y,Z_R)^p\big]\le R^{2p^2\lambda^2}e^{C\sqrt L},\qquad X=\chi_y+\chi_{y'},\ \theta=p\beta.
+\end{equation}
+Consider the arm of length $R$ at $y$. Its union contains a path from $y$ to $y+(6R,\cdot)$, which lies outside $B(R)$. The initial segment of that path up to its first exit from $B(R)$ is a path in $\mathcal N_R$ from $y$ to $Z_R$. Lemma~\ref{lem:glue} gives $\Reff^\chi(y,Z_R)\le m\sum_i\Reff_i(\chi)$ with $m\le3L+5$, so $\Reff^\chi(y,Z_R)^p\le m\sum_i\Reff_i(\chi)^p$. Fix a family $i$ at scale $s$ and use~\eqref{eq:arm-transfer}. Write $X=X_\varphi+X_{\mathcal H}$ with $X_\varphi=\varphi_s(y)+\varphi_s(y')$ and $X_{\mathcal H}=\mathcal H_s(y)+\mathcal H_s(y')$. By independence of $\varphi_s$ and $\mathcal H_s$,
+\[
+ \E\big[e^{\theta X}\Reff_i(\chi)^p\big]\le\E\big[e^{\theta X_\varphi}\Reff_i(\varphi_s)^p\big]\cdot\E\big[e^{\theta X_{\mathcal H}-2p\beta M_s+2p\beta\Delta_s}\big].
+\]
+\emph{First factor.} By Lemma~\ref{lem:gauss}(iv), under the tilt by $e^{\theta X_\varphi}$ the field $\varphi_s$ has its original covariance and mean $\theta(G_{\Lambda_s}(\cdot,y)+G_{\Lambda_s}(\cdot,y'))\ge0$. Resistances decrease when the field increases, so the first factor is at most $\E e^{\theta X_\varphi}\,\E\Reff_i(\varphi_s)^p\le\E e^{\theta X_\varphi}\,e^{C\sqrt L}$ by Proposition~\ref{prop:rect}.
+
+\emph{Second factor.} By Cauchy--Schwarz it is at most $(\E e^{\theta X_{\mathcal H}-4p\beta M_s})^{1/2}(\E e^{\theta X_{\mathcal H}+4p\beta\Delta_s})^{1/2}$. Since $\Cov(X_{\mathcal H},M_s)=2v_s+\Cov(\mathcal H_s(y')-M_s,M_s)\ge2v_s-C\sqrt{v_s}$ and $\theta=p\beta$,
+\[
+ \E e^{\theta X_{\mathcal H}-4p\beta M_s}=\E e^{\theta X_{\mathcal H}}\exp\big(-4p\beta\theta\Cov(X_{\mathcal H},M_s)+8p^2\beta^2v_s\big)\le\E e^{\theta X_{\mathcal H}}\,e^{C\sqrt{v_s}}.
+\]
+Under the tilt by $e^{\theta X_{\mathcal H}}$ each $\mathcal H_s(x)-M_s$ keeps variance at most $C$ and acquires a mean of absolute value at most $\theta(C\Var X_{\mathcal H})^{1/2}\le C\sqrt L$. Lemma~\ref{lem:gauss}(i) therefore gives $\E e^{\theta X_{\mathcal H}+4p\beta\Delta_s}\le\E e^{\theta X_{\mathcal H}}e^{C\sqrt L}$. As $v_s\le\Var\chi_y\le CL$, the second factor is at most $\E e^{\theta X_{\mathcal H}}e^{C\sqrt L}$.
+
+Multiplying, and using independence, $\E e^{\theta X_\varphi}\E e^{\theta X_{\mathcal H}}=\E e^{\theta X}=e^{\theta^2\Var X/2}$. Lemma~\ref{lem:green} gives $\Var X\le4(g_0\log(128R)+C)$, hence $\E e^{\theta X}\le CR^{2p^2\beta^2g_0}=CR^{2p^2\lambda^2}$. Summing over the $O(L)$ families gives~\eqref{eq:tilt-goal}, and summing over $y,y'$ gives the claim. Finally $2+2p_*^2\lambda^2=p_*\psi$.
+\end{proof}
+
+\begin{corollary}\label{cor:slow}
+There are $C,c>0$ such that for $R\ge2$ and $S>0$, with $L=\log R$,
+\[
+ \Pb\big(\Theta_R>R^\psi e^{S/2}\big)\le e^{C\sqrt L-p_*S/2},\quad\text{and on }\{\Theta_R\le R^\psi e^{S/2}\}:\ \max_{x\in B(R)}P^x_h(\tau_R>R^\psi e^{S})\le e^{-S/2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Markov's inequality for $\Theta_R^{p_*}$ and Proposition~\ref{prop:theta}, then Markov's inequality for $\tau_R$ under $P^x_h$ with $E^x_h\tau_R\le\Theta_R$.
+\end{proof}
+
+\begin{remark}\label{rem:num-network}
+The program \texttt{code/check\_network\_inequalities.py} samples 12 Dirichlet fields on $B(40)$ (seed 20261209), re-centred at $0$. For $\beta\in\{0.3,0.8,1.5,2.5\}$ it checks the deterministic inequalities of Lemmas~\ref{lem:laplace}, \ref{lem:greenfn} and~\ref{lem:glue} and of the four-strip bound in Lemma~\ref{lem:cap}, by direct (floating-point) linear algebra on the networks $\mathcal N_{10}$ and $\mathcal N_{2T}$, $T=5$; the time parameters are $t\in\{5,50,500,5000\}$. The largest ratios observed (\texttt{data/network\_inequalities.txt}) are as follows.
+\begin{itemize}
+\item Caccioppoli inequality (left side over capacity): $0.198$.
+\item $P^0(\tau\le t)/(e\,u(0))$: $0.524$.
+\item $\max_xE^x\tau/\Theta$: $0.996$; $G_Z(x,y)/G_Z(y,y)$: $1$.
+\item Capacity over the sum of the four strip conductances: $0.995$.
+\item $\Reff(0,Z)$ over the gluing bound for the arm families at $0$ of Section~\ref{sec:arms} (with the last rectangle ending at abscissa $3R$, which suffices to leave $B(R)$): $0.041$.
+\item $(T+1)p_{2T}/(\pi(0)\Reff(0,Z_{2T}))$: $0.326$.
+\item The Cauchy--Schwarz ratio of Lemma~\ref{lem:greenfn}(ii): $0.496$.
+\end{itemize}
+In addition, the largest increase of $p_{2k}$ was $-1.2\cdot10^{-6}$, and every site had a neighbour with larger $u$ (smallest margin $2.6\cdot10^{-12}$). Separately, \texttt{code/check\_fixed\_origin.py --network 48 12 20261203} evaluates the energy identity in the proof of Lemma~\ref{lem:laplace}(ii) on 36 killed networks of radius $48$. The largest relative residual is $1.0\cdot10^{-9}$, and the largest ratio of inner energy plus massive term to capacity is $0.111$ (\texttt{data/laplace\_r48.tsv}).
+\end{remark}
+
+\section{Fast exits}\label{sec:fast}
+
+\begin{proposition}\label{prop:fast}
+There are $A,C<\infty$ and $c>0$ such that for all large $R$ and all $S\ge A\sqrt{\log R}$,
+\[
+ \Pb\Big(\max_{x\in B(\lfloor R/8\rfloor)}P^x_h\big(\tau_R\le R^\psi e^{-S}\big)>Ce^{-cS}\Big)\le Ce^{-cS}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $L=\log R$. If $S>\psi L$ then $R^\psi e^{-S}<1\le\tau_R$ and there is nothing to prove, so let $A\sqrt L\le S\le\psi L$.
+
+\emph{Constants.} Let $\xi=2\lambda$. By~\cite[Theorem~1.1]{DGS} with $q=1/2$ there is $\alpha_0=\alpha_0(\beta)>0$ with $\liminf_n\Pb[D_n(\text{across }\mathbb A_n)\ge e^{\alpha_0n}]\ge1/2$. Here, as in~\cite[(1.1)--(1.4)]{DGS}, $h_n$ is the DGFF on $B_n=[-2^n,2^n]^2\cap\Z^2$ vanishing on the inner vertex boundary of $B_n$, with covariance $\frac\pi2$ times the Green function; $\mathbb A_n=[-2^{n-1/2},2^{n-1/2}]^2\cap\Z^2\setminus[-2^{n-1},2^{n-1}]^2$; and $D_n(\text{across }\mathbb A_n)$ is the minimum of $\sum_j e^{\xi h_n(P(j))}$ over nearest-neighbour paths $P$ in $B_n$ from the inner to the outer boundary of $\mathbb A_n$. Let $\alpha_1=\alpha_0/(4\log2)$ and $C_0=3\sqrt{g_0}$. Fix $\kappa>0$ with $\kappa\psi\le1/4$ and $\kappa(\psi+2\beta C_0)\le1/4$, then $\eta_0=\min\{1/16,\alpha_1\kappa/4\}$. Let $q_{\rm cell}>0$ satisfy $16\,q_{\rm cell}^{1/130^2}\le1/2$, and let $D_{\rm cell}=D(\beta,q_{\rm cell})$ from Proposition~\ref{prop:cell}. Let $n=\lceil\kappa S/\log2\rceil$, $M=2^n$ and $r=\lfloor R/(2M)\rfloor$. Then $e^{\kappa S}\le M\le2e^{\kappa S}\le2R^{1/4}$, $R/2-M\le rM\le R/2$, and $r\ge R^{3/4}/8$.
+
+\emph{Fields.} Let $\chi$ be the Dirichlet DGFF on $B(64R)$, coupled with $h=\chi-\chi(0)+\Xi$ as in Lemma~\ref{lem:pinned}, and put $h'=h+\chi(0)=\chi+\Xi$. By Lemma~\ref{lem:compare}(iii) the walk, and $u$ below, are the same for $h$ and $h'$. Let $\chi'$ be the Dirichlet component of $\chi$ in $\Lambda'=B(rM-1)$ and $E_1=\chi-\chi'$ on $\Lambda'$. Let $G$ be the coarse DGFF on $B(M-1)$ given by Lemma~\ref{lem:mesh} for $\chi'$. Then $G\overset d=\sqrt{2/\pi}\,h_n$, so $e^{2\beta G}\overset d=e^{\xi h_n}$. Let $\mathcal Z=\{z:|z|\le0.8M\}$, and for $z\in\mathcal Z$ let $\Lambda_z=rz+B(64r)$, which lies in $B(0.9rM)$ for large $M$. Let $\chi'_z$ and $\mathcal H_z$ be as in Lemma~\ref{lem:mesh}. For $x\in rz+B(8r)$,
+\[
+ h'(x)=\chi'_z(x)+G(z)+E_z(x),\qquad E_z(x)=\Xi(x)+E_1(x)+\big(\mathcal H_z(x)-G(z)\big).
+\]
+Each of the three summands of $E_z(x)$ has variance at most $C$. For $\Xi$ this is Lemma~\ref{lem:pinned}. For $E_1$, Lemma~\ref{lem:green} gives $\Var E_1(x)=G_{B(64R)}(x,x)-G_{\Lambda'}(x,x)=g_0\log(64R/(rM))+O(1)$. For the third summand it is Lemma~\ref{lem:mesh}. The tile of $z$ is $T_z=rz+[0,r-1]^2$, so $x\in T_z$ if and only if $(\lfloor x_1/r\rfloor,\lfloor x_2/r\rfloor)=z$. Call $z$ \emph{good} if the conclusion of Proposition~\ref{prop:cell} (with $D=D_{\rm cell}$, translated by $rz$) holds for $\chi'_z$; let $A_z$ be the set it provides.
+
+\emph{The good event.} Let $\mathcal G_S$ be the intersection of the following events.
+\begin{enumerate}
+\item[(G1)] $\capa^{h'}(B(\lfloor R/2\rfloor),Z_R)\le e^{\eta_0S}$.
+\item[(G2)] $\max\{|E_z(x)|:z\in\mathcal Z,\,x\in rz+B(8r)\}\le\eta_0S/(4\beta)$.
+\item[(G3)] Every nearest-neighbour connected set of bad sites in $\mathcal Z$ has fewer than $\ell=\lceil(4/\log2)\log M\rceil$ sites.
+\item[(G4)] $\min_{\mathcal Z}G\ge-C_0\log M$, and $|G(z)-G(z')|\le D_6\sqrt{\log M\log\log M}$ for all $z,z'\in\mathcal Z$ with $|z-z'|\le\ell+1$.
+\item[(G5)] $\sum_{z\in P}e^{2\beta G(z)}\ge M^{2\alpha_1}$ for every nearest-neighbour path $P$ in $\mathbb A_n$ from its inner to its outer boundary.
+\end{enumerate}
+We bound the probabilities of their complements.
+\begin{itemize}
+\item (G1): By Lemma~\ref{lem:compare}(ii), $\capa^{h'}\le e^{2\beta\max_{B(R+1)}|\Xi|}\capa^\chi$. By Lemma~\ref{lem:cap} and Markov's inequality, $\Pb(\capa^\chi>e^{\eta_0S/2})\le e^{C\sqrt L-\eta_0S/2}$, and $\Pb(\max|\Xi|>\eta_0S/(4\beta))\le CR^2e^{-cS^2}$. Both are at most $e^{-\eta_0S/4}$ once $A$ is large.
+\item (G2): There are $O(R^2)$ pairs, so by Lemma~\ref{lem:gauss}(i) the failure probability is at most $CR^2e^{-c\eta_0^2S^2}\le CR^2e^{-c\eta_0^2A^2L}\le R^{-1}\le e^{-S/\psi}$ for $A$ large.
+\item (G3): The bad events of sites of one colour class $(z\bmod130)$ are independent, because the $\Lambda_z$ of that class are separated. A connected set of $\ell$ sites containing a given site can be encoded by a depth-first walk along a spanning tree, so there are at most $16^\ell$ of them. Each contains at least $\ell/130^2$ sites of one class, so the failure probability is at most $(2M+1)^2\,16^\ell q_{\rm cell}^{\ell/130^2}\le9M^2 2^{-\ell}\le9M^{-2}$.
+\item (G4): $\Var G(z)\le g_0\log M+C$ and $\Var(G(z)-G(z'))\le2a(z-z')\le C\log\log M$ by Lemma~\ref{lem:green}. Union bounds over $O(M^2)$ sites and $O(M^2\log^2M)$ pairs give failure probability at most $M^{-1}$ for $D_6$ large, because $C_0^2/(2g_0)>2$.
+\item (G5): Each sum in (G5) is at least $D_n(\text{across }\mathbb A_n)$ evaluated in the field $\sqrt{\pi/2}\,G$ (in~\cite{DGS} the boundary of a set consists of its vertices adjacent to the complement, and every path from the inner to the outer boundary of $\mathbb A_n$ contains such a path inside $\mathbb A_n$, so the infimum may be restricted to paths in $\mathbb A_n$). The function $\log D_n$ is $\xi$-Lipschitz in the sup norm of $h_n$, and $\max\Var h_n\le n\log2+C$. By Lemma~\ref{lem:gauss}(ii) and the choice of $\alpha_0$, $\E\log D_n\ge\alpha_0n-C\sqrt n$, and then $\Pb(\log D_n<\alpha_0n/2)\le2e^{-cn}$. Note $M^{2\alpha_1}=e^{\alpha_0n/2}$.
+\end{itemize}
+Since $M\ge e^{\kappa S}$ and $R^{-1}\le e^{-S/\psi}$, $\Pb(\mathcal G_S^c)\le Ce^{-cS}$.
+
+\emph{Deterministic argument on $\mathcal G_S$.} Fix $x\in B(\lfloor R/8\rfloor)$, $t=R^\psi e^{-S}$ and $u(w)=E^w_he^{-\tau_R/t}$. Apply Lemma~\ref{lem:laplace} on $\mathcal N_R$ with the conductances of $h'$ and $A=B(\lfloor R/2\rfloor)$. By (G1),
+\begin{equation}\label{eq:cacc}
+ \mathcal E_{E_{B(R/2)}}(u)+t^{-1}\sum_{w\in B(R/2)}\pi^{h'}(w)u(w)^2\le e^{\eta_0S}.
+\end{equation}
+\emph{Step 1: low points.} Let $z\in\mathbb A_n$ be good. By (G2), conductances of $h'$ on $rz+B(8r)$ are within factors $e^{\pm\eta_0S/2}$ of $e^{2\beta G(z)}c^{\chi'_z}$. Since $D_{\rm cell}\sqrt{\log r}\le\eta_0S/2$ for $A$ large, Proposition~\ref{prop:cell}(i), (G4) and $r^\psi\ge R^\psi(4M)^{-\psi}$ give
+\[
+ \pi^{h'}(A_z)\ge e^{2\beta G(z)-\eta_0S}r^\psi\ge R^\psi e^{-(\psi+2\beta C_0)\kappa S-\eta_0S-C}\ge R^\psi e^{-S/4-\eta_0S-C}.
+\]
+Since $A_z\subset B(R/2)$, \eqref{eq:cacc} yields $\min_{A_z}u^2\le te^{\eta_0S}/\pi^{h'}(A_z)\le e^{-S/2}$, so some $y_z\in A_z$ has $u(y_z)\le e^{-S/4}$.
+
+\emph{Step 2: a coarse crossing.} By Lemma~\ref{lem:laplace}(i) there is a path $\gamma$ from $x$ to $Z_R$ along which $u$ increases strictly; in particular $u\ge u(x)$ on $\gamma$. The coarse cells $(\lfloor\gamma_j/r\rfloor)_j$ form a nearest-neighbour sequence (with repetitions). It starts in $[-M/3,M/3]^2$, because $|x|\le R/8$ and $r\ge R/(2M)-1$, and it ends outside $[-M/\sqrt2,M/\sqrt2]^2$, because $(R+1)/r-1\ge2M-1$. Take the piece between the first exit from $[-2^{n-1/2},2^{n-1/2}]^2$ and the last preceding visit to $[-2^{n-1},2^{n-1}]^2$, strictly between these two times. Loop-erasing it gives a simple path $P'$ in $\mathbb A_n$ from its inner to its outer boundary. Every $z\in P'$ lies in $\mathcal Z$ and is visited by $\gamma$ at some time $j_z$ with $\gamma_{j_z}\in T_z$.
+
+\emph{Step 3: good cells carry the weight.} $P'$ has at least $0.2M-1>\ell$ sites, so by (G3) it contains good sites. Group the bad sites of $P'$ into maximal runs of consecutive sites. Each run is a connected bad set, so it has fewer than $\ell$ sites. Charge each run to the good site immediately after it along $P'$, or immediately before it if there is none after it; each good site is charged at most twice. By (G4), the weight of each bad site is at most $e^{2\beta D_6\sqrt{\log M\log\log M}}$ times the weight of its charged good site. Hence, by (G5), for large $M$,
+\begin{equation}\label{eq:goodweight}
+ \sum_{z\in P'\text{ good}}e^{2\beta G(z)}\ge\frac{M^{2\alpha_1}}{1+2\ell e^{2\beta D_6\sqrt{\log M\log\log M}}}\ge M^{\alpha_1}\ge e^{\alpha_1\kappa S}.
+\end{equation}
+
+\emph{Step 4: local energy.} Let $z\in P'$ be good. Let $\gamma^z$ be the piece of $\gamma$ from time $j_z$ to its first exit from $rz+B(5r)$; it exists because $\gamma$ ends in $Z_R$ and $rz+B(8r)\subset B(\lfloor R/2\rfloor)$ for large $R$ (as $|rz|\le rM/\sqrt2+r$). Put $f=(u(x)-u)_+$. Then $f=0$ on $\gamma^z$, $f(y_z)\ge u(x)-e^{-S/4}$, and $|\nabla f|\le|\nabla u|$. By Lemma~\ref{lem:compare}(i), Proposition~\ref{prop:cell}(ii) and (G2),
+\[
+ \mathcal E_{E_{rz+B(8r)}}(u)\ge\frac{(u(x)-e^{-S/4})_+^2}{\Reff^{h'}(y_z,\gamma^z\cap(rz+B(8r));E_{rz+B(8r)})}\ge(u(x)-e^{-S/4})_+^2\,e^{2\beta G(z)-\eta_0S}.
+\]
+\emph{Step 5: summation.} An edge lies in $E_{rz+B(8r)}$ for at most $17^2$ sites $z$, and the sites of $P'$ are distinct. Summing over the good sites of $P'$ and using~\eqref{eq:cacc} and~\eqref{eq:goodweight},
+\[
+ (u(x)-e^{-S/4})_+^2\,e^{\alpha_1\kappa S-\eta_0S}\le17^2e^{\eta_0S},
+\]
+so $u(x)\le e^{-S/4}+17e^{-\alpha_1\kappa S/4}$ since $2\eta_0\le\alpha_1\kappa/2$. By Lemma~\ref{lem:laplace}(iii), $P^x_h(\tau_R\le t)\le e\,u(x)\le18e\,e^{-cS}$ with $c=\min\{1/4,\alpha_1\kappa/4\}$, simultaneously for all $x\in B(\lfloor R/8\rfloor)$ on $\mathcal G_S$.
+\end{proof}
+
+\begin{remark}
+The coarse weight $e^{2\beta G(z)}$ enters because mass and resistance in a tile scale in opposite directions under a shift of the local field. The energy lower bound in Step~4 is (local mass)$\times$(inverse local resistance), and both are multiplied by $e^{2\beta G(z)}$. The cost of crossing the coarse annulus is therefore an LFPP distance. Without~\cite[Theorem~1.1]{DGS}, the trivial bound $\min G\ge-C_0\log M$ gives $\sum_{P'}e^{2\beta G}\ge cM^{1-2\beta C_0-o(1)}$, which proves Proposition~\ref{prop:fast} only for small $\beta$.
+\end{remark}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dev}]
+Let $A$ be at least the constant of Proposition~\ref{prop:fast} and so large that $e^{C\sqrt L-p_*S/2}\le e^{-p_*S/4}$ for $S\ge A\sqrt L$ in Corollary~\ref{cor:slow}. Then (a) is Corollary~\ref{cor:slow} and (b) is Proposition~\ref{prop:fast}, after decreasing $c$. For (c), $\ann(\log\tau_R-\psi L\ge S)\le\Pb(\Theta_R>R^\psi e^{S/2})+e^{-S/2}$ and $\ann(\log\tau_R-\psi L\le-S)\le\Pb(\mathcal G^c)+Ce^{-cS}$, where $\mathcal G$ is the event in (b).
+
+(d) For $0<q\le p_*\le1$, conditional Jensen and Jensen give $\Ex\tau_R^q\le\E[(E^0_h\tau_R)^q]\le\E[\Theta_R^q]\le(\E\Theta_R^{p_*})^{q/p_*}\le R^{q\psi}e^{C\sqrt L}$. Conversely, by (c) with $S=A\sqrt L$, $\ann(\tau_R>R^\psi e^{-A\sqrt L})\ge1/2$ for large $R$, so $\Ex\tau_R^q\ge\frac12R^{q\psi}e^{-qA\sqrt L}$.
+
+(e) Let $Y=\psi L-\log\tau_R$. By (c), $\ann(Y\ge s)\le Ce^{-cs}$ for $s\ge A\sqrt L$. For $q<c$,
+$\Ex e^{qY}\le e^{qA\sqrt L}+\int_{A\sqrt L}^\infty qe^{qs}Ce^{-cs}ds\le e^{qA\sqrt L}+C_q$, so $\Ex\tau_R^{-q}=R^{-q\psi}\Ex e^{qY}\le R^{-q\psi}e^{C\sqrt L}$. Conversely, $\Ex\tau_R^{-q}\ge R^{-q\psi}e^{-qA\sqrt L}\ann(\tau_R\le R^\psi e^{A\sqrt L})\ge\frac12R^{-q\psi}e^{-qA\sqrt L}$. Take $q_0=c/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:as}]
+Let $R_j=2^j$, $L_j=j\log2$ and $S_j=A\sqrt{L_j}$. By Theorem~\ref{thm:dev}(c), $\ann(|\log\tau_{R_j}-\psi L_j|\ge S_j)\le Ce^{-cA\sqrt{j\log2}}$, which is summable in $j$. By Borel--Cantelli, $\ann$-a.s.\ $|\log\tau_{R_j}-\psi L_j|<A\sqrt{L_j}$ for all large $j$. For $2^j\le R<2^{j+1}$, monotonicity gives $\tau_{R_j}\le\tau_R\le\tau_{R_{j+1}}$, hence $|\log\tau_R-\psi\log R|\le\psi\log2+A\sqrt{\log(2R)}\le2A\sqrt{\log R}$ for large $R$. Now let $K'=4A/\psi+1$ and, for large $T$, $R_\pm$ be the integer parts of $T^{1/\psi}e^{\pm K'\sqrt{\log T}}$, plus one for $R_+$. Since $\log R_\pm\le\log T$ for large $T$,
+$\log\tau_{R_+}\ge\psi\log R_+-2A\sqrt{\log R_+}\ge\log T+(\psi K'-2A)\sqrt{\log T}>\log T$, so $M_T\le R_+$. Likewise $\log\tau_{R_-}\le\log T-(\psi K'-2A)\sqrt{\log T}<\log T$, so $M_T>R_-$. Therefore $|\log M_T-(\log T)/\psi|\le K'\sqrt{\log T}+1$. Take $K=\max\{2A,K'+1\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:problem}]
+By Theorem~\ref{thm:as} and Fubini's theorem, for $\Pb$-a.e.\ $h$ the event $\{M_{T'}\le T'^{1/\psi}e^{K\sqrt{\log T'}}\text{ for all }T'\ge T\}$ has $P^0_h$-probability tending to one as $T\to\infty$. Moreover $|X_k|_2\le\sqrt2|X_k|$, and the factor $\sqrt2$ is absorbed by increasing $K$. For each $\delta>0$, $e^{K\sqrt{\log T}}\le e^{(\log T)^{1/2+\delta}}$ for large $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:endpoint}]
+Let $L=\log T$. Throughout, $\varepsilon_T(k)$ denotes a quantity bounded by $Ce^{-ck^2}+o(1)$ as $T\to\infty$, with $C,c$ independent of $k$ and $T$. All events below are events for $h$; to bound their probabilities we use couplings of $h$ with Dirichlet fields, chosen separately for each event.
+
+\emph{(1) The origin factor.} We claim that for $k\ge1$,
+\begin{equation}\label{eq:origin}
+ \Pb\big(\pi_h(0)\Reff^h(0,Z_{2T})>e^{C_1k\sqrt L}\big)\le\varepsilon_T(k)
+\end{equation}
+for a constant $C_1$. Let $N=2T$, let $\chi$ be the Dirichlet DGFF on $B(64N)$, and couple $h=\chi-\chi(0)+\Xi$ by Lemma~\ref{lem:pinned}. By Lemma~\ref{lem:compare}, $\pi_h(0)\Reff^h(0,Z_N)\le e^{4\beta\max_{B(N+1)}|\Xi|}\pi^\chi(0)\Reff^\chi(0,Z_N)$. As in the proof of Proposition~\ref{prop:theta}, the arm of length $N$ at $0$, Lemma~\ref{lem:glue} and~\eqref{eq:arm-transfer} give
+\[
+ \pi^\chi(0)\Reff^\chi(0,Z_N)\le4e^{\beta\Delta_0}(3\log N+5)\sum_i\Reff_i(\varphi_{s(i)})\,e^{2\beta(\chi(0)-M_{s(i)})+2\beta\Delta_{s(i)}},
+\]
+where $\Delta_0=\max_{w\sim0}|\chi_w-\chi_0|$ and $s(i)$ is the scale of family $i$. Order the scales decreasingly. Then $(M_s)$ is a Gaussian martingale in this order, because $M_s$ is the conditional expectation of $\chi_0$ given the field outside $\Lambda_s$ and these boxes decrease. Doob's inequality for the submartingales $e^{\pm\mu(M_s-M_{s_I})}$, optimized over $\mu$, gives $\Pb(\max_s|M_s-M_{s_I}|>x)\le2e^{-x^2/(2\Var\chi_0)}$. Moreover $\Var(\chi_0-M_1)=G_{B(32)}(0,0)\le C$ and $\Var\chi_0\le C L$ by Lemma~\ref{lem:green}. Since $\chi_0-M_s=(\chi_0-M_1)+(M_1-M_{s_I})-(M_s-M_{s_I})$, we get $\Pb(\max_s|\chi_0-M_s|>k\sqrt L)\le Ce^{-ck^2}$. The remaining factors are at most $e^{C\sqrt L}$ with probability $1-o(1)$. For $\max|\Xi|$, $\Delta_0$ and $\max_s\Delta_s$ this follows from Lemma~\ref{lem:gauss}(i), since all their summands have bounded variance. For the $O(L)$ resistances $\Reff_i(\varphi_{s(i)})$ it follows from the last assertion of Proposition~\ref{prop:rect} with $\ell=L$ and $D=2C'$. This proves~\eqref{eq:origin}.
+
+\emph{(2) Volumes.} We claim that for $k\ge1$ and integers $r=r(T)$ with $\log r\ge L/(2\psi)$ and $r\le2T$,
+\begin{equation}\label{eq:volume}
+ \Pb\big(\pi_h(B(r))>r^\psi e^{k\sqrt L}\big)\le\varepsilon_T(k),\qquad \Pb\big(\pi_h(0)<e^{-k}\big)\le Ce^{-ck^2}.
+\end{equation}
+Let $\chi$ be the Dirichlet DGFF on $B(64r)$ and couple $h=\chi-\chi(0)+\Xi$. Then $c^h=e^{-2\beta\chi(0)}c^{\chi+\Xi}$, so $\pi_h(B(r))\le e^{2\beta|\chi(0)|+2\beta\max_{B(r+1)}|\Xi|}\pi^\chi(B(r))$. By $(\sum x_i)^{p_*}\le\sum x_i^{p_*}$ and Lemma~\ref{lem:green},
+\[
+ \E\big[\pi^\chi(B(r))^{p_*}\big]\le\sum_{w\in B(r)}\sum_{w'\sim w}\E e^{p_*\beta(\chi_w+\chi_{w'})}\le Cr^{2+2p_*^2\lambda^2}=Cr^{p_*\psi},
+\]
+so $\Pb(\pi^\chi(B(r))>r^\psi e^{k\sqrt L/3})\le Ce^{-p_*k\sqrt L/3}=o(1)$. Next, $\Var\chi(0)\le g_0\log r+C\le g_0L+C$, so $\Pb(2\beta|\chi(0)|>k\sqrt L/3)\le Ce^{-ck^2}$. Finally $\Pb(2\beta\max_{B(r+1)}|\Xi|>k\sqrt L/3)\le Cr^2e^{-ck^2L}$, which is $o(1)$ once $k$ exceeds a constant; for smaller $k$ the claim is trivial after enlarging $C$. For the second bound, $\pi_h(0)\ge c^h_{\{0,e_1\}}=e^{\beta h_{e_1}}$ because $h_0=0$, and $\Var h_{e_1}=2a(e_1)$.
+
+\emph{(3) Conclusion.} Let $K\ge K_0$ and $k=K/C_2$, where $C_2\ge1$ is a large constant chosen below. Let
+\[
+ r_-=\lfloor T^{1/\psi}e^{-K\sqrt L}\rfloor,\qquad r_+=\lfloor T^{1/\psi}e^{k\sqrt L}\rfloor,\qquad r_K=\lfloor T^{1/\psi}e^{K\sqrt L}\rfloor .
+\]
+Let $\mathcal F$ be the intersection of the events $\pi_h(0)\Reff^h(0,Z_{2T})\le e^{C_1k\sqrt L}$, $\pi_h(B(r_\pm))\le r_\pm^\psi e^{k\sqrt L}$ and $\pi_h(0)\ge e^{-k}$. By~\eqref{eq:origin} and~\eqref{eq:volume}, $\Pb(\mathcal F^c)\le\varepsilon_T(k)$. For $r\in\{r_+,r_K\}$ put $S(r)=\psi\log r-L$, so that $T=r^\psi e^{-S(r)}$. Then $S(r_+)\ge\psi k\sqrt L/2$ and $S(r_K)\ge\psi K\sqrt L/2$ for large $T$. Since $\log r\le L$, we have $S(r)\ge A\sqrt{\log r}$ once $\psi k\ge2A$, where $A$ is the constant of Theorem~\ref{thm:dev}. Let $\mathcal F'$ be the event that $P^0_h(\tau_r\le T)\le e^{-cS(r)}$ for $r\in\{r_+,r_K\}$. By Theorem~\ref{thm:dev}(b), $\Pb(\mathcal F'^c)\le Ce^{-cS(r_+)}+Ce^{-cS(r_K)}=o(1)$.
+
+On $\mathcal F\cap\mathcal F'$ the following hold for large $T$. First, by Lemma~\ref{lem:greenfn}(ii),
+\[
+ p_{2T}\le(T+1)^{-1}\pi_h(0)\Reff^h(0,Z_{2T})\le T^{-1}e^{C_1k\sqrt L}\le T^{-1}e^{K\sqrt L}.
+\]
+Second, since $P^0_h(M_T>r_+)=P^0_h(\tau_{r_+}\le T)\le1/2$, we have $P^0_h(X_T\in B(r_+))\ge1/2$. Lemma~\ref{lem:greenfn}(ii) then gives
+\[
+ p_{2T}\ge\frac{\pi_h(0)}{4\pi_h(B(r_+))}\ge\frac{e^{-k}}{4r_+^\psi e^{k\sqrt L}}\ge\frac{e^{-k}}{4T}e^{-(\psi+1)k\sqrt L}\ge T^{-1}e^{-K\sqrt L}.
+\]
+Third, by Lemma~\ref{lem:greenfn}(ii) and the upper bound on $p_{2T}$,
+\[
+ P^0_h\big(|X_T|\le r_-\big)^2\le p_{2T}\frac{\pi_h(B(r_-))}{\pi_h(0)}\le T^{-1}e^{C_1k\sqrt L}\cdot r_-^\psi e^{k\sqrt L}\cdot e^{k}\le e^{-(\psi K-(C_1+2)k)\sqrt L}\le e^{-\psi K\sqrt L/2}.
+\]
+Here we used $r_-^\psi\le Te^{-\psi K\sqrt L}$ and took $C_2$ large in terms of $C_1$ and $\psi$; the same choice gives the two previous displays for large $T$. Since $|X_T|$ is an integer, $\{|X_T|<T^{1/\psi}e^{-K\sqrt L}\}\subset\{|X_T|\le r_-\}$. Fourth, $P^0_h(M_T>T^{1/\psi}e^{K\sqrt L})\le P^0_h(\tau_{r_K}\le T)\le e^{-c\psi K\sqrt L/2}$. Hence $\mathcal F\cap\mathcal F'\subset\mathcal E_T(K)$ for large $T$, after decreasing $c$, provided $K_0\ge2AC_2/\psi$. Therefore $\limsup_T\Pb(\mathcal E_T(K)^c)\le Ce^{-cK^2/C_2^2}$.
+\end{proof}
+
+The same argument, run along dyadic times with a slowly growing $k$, gives an almost-sure window for the return probability.
+
+\begin{corollary}[Almost-sure return probability]\label{cor:as-return}
+For every $\beta>0$ there is $C<\infty$ such that, $\Pb$-almost surely,
+\[
+ \big|\log P^0_h(X_{2T}=0)+\log T\big|\le C\sqrt{\log T\,\log\log T}\quad\text{for all sufficiently large integers }T.
+\]
+\end{corollary}
+
+\begin{proof}
+Write $p_{2T}=P^0_h(X_{2T}=0)$. We revisit steps~(1)--(3) of the proof of Theorem~\ref{thm:endpoint} at a fixed large $T$, with $L=\log T$ and a parameter $k\ge1$ that may depend on $T$, and make the terms written $o(1)$ there explicit.
+
+\emph{Step~(1).} The event in~\eqref{eq:origin} fails only if $\max_s|\chi_0-M_s|>k\sqrt L$, which has probability at most $Ce^{-ck^2}$, or if one of the remaining factors exceeds $e^{C\sqrt L}$ (recall $k\ge1$). Each of $\max_{B(N+1)}|\Xi|$, $\Delta_0$ and $\max_s\Delta_s$ is a maximum of at most $CT^3$ centred Gaussians of bounded variance, so by Lemma~\ref{lem:gauss}(i) the probability that one of them exceeds $C_4\sqrt L$ is at most $CT^3e^{-C_4^2L/C}\le T^{-1}$ once $C_4$ is large. By the last assertion of Proposition~\ref{prop:rect} with $\ell=\log N$ and $D=2C'$, each of the $O(L)$ resistances $\Reff_i(\varphi_{s(i)})$ exceeds $e^{2C'\sqrt{\log N}}\le e^{2C'(\sqrt L+1)}$ with probability at most $C'e^{-C'\sqrt L}$. Hence~\eqref{eq:origin} fails with probability at most $Ce^{-ck^2}+T^{-1}+CLe^{-C'\sqrt L}$.
+
+\emph{Step~(2).} For $r=r_+=\lfloor T^{1/\psi}e^{k\sqrt L}\rfloor$, which satisfies $\log r\ge L/(2\psi)$ and $r\le2T$ for large $T$ whenever $k\le\sqrt L/\psi$, the proof of~\eqref{eq:volume} bounds the probability of $\{\pi_h(B(r_+))>r_+^\psi e^{k\sqrt L}\}$ by $Ce^{-p_*k\sqrt L/3}+Ce^{-ck^2}+CT^2e^{-ck^2L}$, and that of $\{\pi_h(0)<e^{-k}\}$ by $Ce^{-ck^2}$.
+
+\emph{Step~(3).} Let $\mathcal F_+$ be the intersection of the three events $\pi_h(0)\Reff^h(0,Z_{2T})\le e^{C_1k\sqrt L}$, $\pi_h(B(r_+))\le r_+^\psi e^{k\sqrt L}$ and $\pi_h(0)\ge e^{-k}$, and let $\mathcal F'_+$ be the event $P^0_h(\tau_{r_+}\le T)\le e^{-cS(r_+)}$, where $S(r_+)=\psi\log r_+-L\ge\psi k\sqrt L/2$ for large $T$. If $\psi k\ge2A$, Theorem~\ref{thm:dev}(b) gives $\Pb(\mathcal F_+'^{\,c})\le Ce^{-c\psi k\sqrt L/2}$. On $\mathcal F_+\cap\mathcal F'_+$ the first two displays of step~(3), up to their last inequalities, hold verbatim (the second uses $e^{-cS(r_+)}\le1/2$), and for large $T$ they give
+\begin{equation}\label{eq:as-return-T}
+ \big|\log p_{2T}+\log T\big|\le C_5k\sqrt L,\qquad C_5=\max\{C_1,\psi+3\}.
+\end{equation}
+
+\emph{Dyadic times.} Let $T_j=2^j$, $L_j=j\log2$ and $k_j=C_3\sqrt{\log j}$, with $C_3$ so large that $cC_3^2\ge2$ for the constants $c$ appearing in the bounds $Ce^{-ck^2}$ above. Then $k_j\ge\max\{1,2A/\psi\}$ and $k_j\le\sqrt{L_j}/\psi$ for large $j$, and the sum over $j$ of the failure probabilities collected above is finite: $e^{-ck_j^2}\le j^{-2}$; $T_j^{-1}=2^{-j}$; $L_je^{-C'\sqrt{L_j}}$, $e^{-p_*k_j\sqrt{L_j}/3}$ and $e^{-c\psi k_j\sqrt{L_j}/2}$ are at most $Cje^{-c\sqrt j}$; and $T_j^2e^{-ck_j^2L_j}\le 2^{-j}$ once $ck_j^2\ge3$. By the Borel--Cantelli lemma, $\Pb$-a.s.\ the bound~\eqref{eq:as-return-T} holds at $T=T_j$ with $k=k_j$ for all large $j$.
+
+\emph{All times.} Let $T_j\le T<T_{j+1}$. By Lemma~\ref{lem:greenfn}(ii), $k\mapsto p_{2k}$ is nonincreasing, so $p_{2T_{j+1}}\le p_{2T}\le p_{2T_j}$, while $T_j\le T<2T_j$ and $T_{j+1}\le2T$. Hence, for large $T$,
+\[
+ \big|\log p_{2T}+\log T\big|\le\log2+C_5k_{j+1}\sqrt{L_{j+1}}\le C\sqrt{\log T\,\log\log T},
+\]
+because $L_{j+1}\le2\log T$ and $\log(j+1)\le2\log\log T$ for large $T$.
+\end{proof}
+
+\begin{remark}
+The upper half of Corollary~\ref{cor:as-return} also follows directly from Lemma~\ref{lem:greenfn}(ii) and the almost-sure bound~\cite[(1.11)]{BDG}, since $\Reff^h(0,Z_N)$ is the effective resistance from $0$ to $B(N)^{\rm c}$ in the network on $\Z^2$ and $\pi_h(0)$ does not depend on $T$. The lower half uses the endpoint argument of step~(3).
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item\label{op:scale} \emph{The fluctuation scale.} Is $\Var(\log\tau_R)$, or the spread of $\log\tau_R-\psi\log R$ under $\ann$, of order $\log R$? Does $(\log\tau_R-\psi\log R)/\sqrt{\log R}$ converge in law? Every estimate in Sections~\ref{sec:slow}--\ref{sec:proofs} is an upper bound on deviations. The error $e^{O(\sqrt{\log R})}$ enters through the moments of the rectangle resistances (Proposition~\ref{prop:rect}): there the harmonic part of the field at a corridor centre has variance $g_0\log(s/\varsigma)\asymp\sqrt{\log s}$, where $\varsigma$ is the mesoscopic spacing. It also enters through the Gaussian maxima of $O(R^2)$ comparison errors in (G2). Neither step yields a matching lower bound.
+
+\item\label{op:return} \emph{Almost-sure return probability.} The proof of Theorem~\ref{thm:endpoint}, run along $T=2^j$ with $k=C\sqrt{\log\log T}$ and combined with the monotonicity of $k\mapsto p_{2k}$ (Lemma~\ref{lem:greenfn}(ii)), gives $\Pb$-a.s.\ $|\log P^0_h(X_{2T}=0)+\log T|\le C\sqrt{\log T\,\log\log T}$ for all large $T$ (Corollary~\ref{cor:as-return}). Is the almost-sure order $\sqrt{\log T}$, $\sqrt{\log T\log\log T}$, or something in between? The loss comes from two Gaussian terms whose tails $e^{-ck^2}$ at level $k\sqrt{\log T}$ are summable along $T=2^j$ only if $k\gtrsim\sqrt{\log\log T}$. In step~(1), $\pi_h(0)\Reff^h(0,Z_{2T})$ is bounded through $\max_s(\chi(0)-M_s)$, the maximum of a Gaussian martingale with $O(\log T)$ steps and variance of order $\log T$; compare the almost-sure bounds~\cite[(1.11)--(1.12)]{BDG} on $\Reff(0,B(N)^{\rm c})$. In step~(2), $\pi_h(B(r_+))$ is compared with $\pi^\chi(B(r_+))$ at the cost of the factor $e^{2\beta|\chi(0)|}$, where $\Var\chi(0)$ is of order $\log T$. (For the endpoint no almost-sure two-sided statement is possible: the walk is recurrent~\cite[Theorem~1.1]{BDG}, so $X_T=0$ for infinitely many $T$, while $\log|X_T|\le\log M_T$ is controlled by Theorem~\ref{thm:as}.)
+
+\item\label{op:moments} \emph{Higher moments.} Determine $\lim_R\log\Ex[\tau_R^q]/\log R$ for $q>p_*=\min\{1,1/\lambda\}$. The upper bound in Theorem~\ref{thm:dev}(d) stops at two places. Jensen's inequality and $(\sum x_i)^p\le\sum x_i^p$ in Proposition~\ref{prop:theta} require $q\le1$. For $\lambda>1$ and $1/\lambda<p\le1$, the bound $R^{2+2p^2\lambda^2}$ of Proposition~\ref{prop:theta} exceeds $R^{p\psi}$, because $2+2p^2\lambda^2-4p\lambda=2(p\lambda-1)^2>0$. The Gaussian tilt in that proof is optimized for a single high point, and for such $p$ the moment is governed by atypical fields whose effect on $\tau_R$ the proof does not identify.
+
+\item\label{op:ld} \emph{Large deviations.} Show that $I_+(x)=\lim_R-\log\ann(\log\tau_R\ge(\psi+x)\log R)/\log R$ and the analogous lower-tail rate $I_-(x)$ exist for fixed $x>0$, and identify them. Theorem~\ref{thm:dev}(d) with $q=p_*$ and Markov's inequality give $\liminf_R(\cdot)\ge p_*x$ for the upper tail, and Theorem~\ref{thm:dev}(c) gives only a non-explicit positive lower bound for the lower tail. The upper tail comes from Markov's inequality for $\Theta_R^{p_*}$, which ignores how $\Theta_R$ is distributed above its typical size. The lower tail comes from the energy argument with a mesoscopic scale $\log M=\kappa S$ and a non-explicit LFPP exponent $\alpha_0$ from~\cite{DGS}.
+
+\item\label{op:concentration} \emph{Quenched concentration of the exit time.} Is $\tau_R/E^0_h\tau_R$ tight under $\ann$, at least for $\lambda<1$? Theorem~\ref{thm:dev} gives concentration of $\log\tau_R$ only to within $O(\sqrt{\log R})$. On the slow side the proof compares $\tau_R$ with $\Theta_R\ge\max_xE^x_h\tau_R$ by Markov's inequality. On the fast side it loses the factors $e^{O(\sqrt{\log R})}$ of the capacity bound (Lemma~\ref{lem:cap}) and of the cell construction (Proposition~\ref{prop:cell}). Biskup lists this concentration as the key issue behind~\cite[Problem~16.12]{Bis20}; the window $e^{O(\sqrt{\log R})}$ suffices for the displacement bound but not for tightness.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:num-pinned}, \ref{rem:num-mesh}, \ref{rem:num-dual} and~\ref{rem:num-network} are in the directory \texttt{code/} that accompanies this paper, with their outputs in \texttt{data/}. They check the nested-mesh identity, the variances in the two couplings, planar duality, the Green-function bounds, the planar crossing facts and the network inequalities used in the proofs.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems, their proofs and the programs \texttt{check\_fixed\_origin.py}, \texttt{check\_multiscale.py}, \texttt{check\_dual\_moments.py} and \texttt{check\_mesh\_coupling.py} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs \texttt{check\_network\_inequalities.py} and \texttt{check\_pinned\_coupling.py}. No proof assistant was used. The model and the question are due to Biskup, Ding and Goswami~\cite{BDG} and Biskup~\cite{Bis20}; the resistance estimates, the level-set bound and the gluing lemma used here to Biskup, Ding and Goswami~\cite{BDG}; the positivity of the LFPP distance exponent to Ding, Gwynne and Sepúlveda~\cite{DGS}; the tightness of the DGFF maximum to Bramson and Zeitouni~\cite{BZ12}; and the crossing duality to Kesten~\cite{Kes82}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ABK26}
+S.~Armstrong, A.~Bou-Rabee and T.~Kuusi,
+\emph{Anomalous scaling limit of a Brownian particle in a log-correlated potential},
+preprint, 2026, arXiv:2610.12335v1.
+
+\bibitem{Bis20}
+M.~Biskup,
+\emph{Extrema of the two-dimensional discrete Gaussian free field},
+in: Random Graphs, Phase Transitions, and the Gaussian Free Field, Springer Proc.\ Math.\ Stat.\ \textbf{304}, Springer, 2020, 163--407. \url{https://doi.org/10.1007/978-3-030-32011-9_3}; arXiv:1712.09972v4.
+
+\bibitem{BDG}
+M.~Biskup, J.~Ding and S.~Goswami,
+\emph{Return probability and recurrence for the random walk driven by two-dimensional Gaussian free field},
+Comm.\ Math.\ Phys.\ \textbf{373} (2020), 45--106. \url{https://doi.org/10.1007/s00220-019-03589-z}; arXiv:1611.03901v2.
+
+\bibitem{BL16}
+M.~Biskup and O.~Louidor,
+\emph{Extreme local extrema of two-dimensional discrete Gaussian free field},
+Comm.\ Math.\ Phys.\ \textbf{345} (2016), 271--304. \url{https://doi.org/10.1007/s00220-015-2565-8}; arXiv:1306.2602v3.
+
+\bibitem{BL20}
+M.~Biskup and O.~Louidor,
+\emph{Conformal symmetries in the extremal process of two-dimensional discrete Gaussian free field},
+Comm.\ Math.\ Phys.\ \textbf{375} (2020), 175--235. \url{https://doi.org/10.1007/s00220-020-03698-0}; arXiv:1410.4676.
+
+\bibitem{Bor75}
+C.~Borell,
+\emph{The Brunn--Minkowski inequality in Gauss space},
+Invent.\ Math.\ \textbf{30} (1975), 207--216. \url{https://doi.org/10.1007/BF01425510}
+
+\bibitem{BZ12}
+M.~Bramson and O.~Zeitouni,
+\emph{Tightness of the recentered maximum of the two-dimensional discrete Gaussian free field},
+Comm.\ Pure Appl.\ Math.\ \textbf{65} (2012), 1--20. \url{https://doi.org/10.1002/cpa.20390}
+
+\bibitem{DGS}
+J.~Ding, E.~Gwynne and A.~Sepúlveda,
+\emph{The distance exponent for Liouville first passage percolation is positive},
+Probab.\ Theory Related Fields \textbf{181} (2021), 1035--1051. \url{https://doi.org/10.1007/s00440-021-01093-x}; arXiv:2005.13570v2.
+
+\bibitem{DW26}
+J.~Ding and J.~Wang,
+\emph{Tightness for random walks driven by the planar Gaussian free field at high temperature},
+Probab.\ Theory Related Fields \textbf{195} (2026), 1929--2015. \url{https://doi.org/10.1007/s00440-026-01467-z}; arXiv:2409.18492.
+
+\bibitem{GH20}
+E.~Gwynne and T.~Hutchcroft,
+\emph{Anomalous diffusion of random walk on random planar maps},
+Probab.\ Theory Related Fields \textbf{178} (2020), 567--611. \url{https://doi.org/10.1007/s00440-020-00986-7}; arXiv:1807.01512.
+
+\bibitem{Kes82}
+H.~Kesten,
+\emph{Percolation Theory for Mathematicians},
+Progress in Probability and Statistics~2, Birkh\"auser, Boston, 1982.
+
+\bibitem{Lee21}
+J.~R.~Lee,
+\emph{Relations between scaling exponents in unimodular random graphs},
+preprint, arXiv:2007.06548v2, 2021.
+
+\bibitem{Lee23}
+J.~R.~Lee,
+\emph{Relations between scaling exponents in unimodular random graphs},
+Geom.\ Funct.\ Anal.\ \textbf{33} (2023), 1539--1580. \url{https://doi.org/10.1007/s00039-023-00654-7}
+
+\bibitem{ST74}
+V.~N.~Sudakov and B.~S.~Tsirel'son,
+\emph{Extremal properties of half-spaces for spherically invariant measures},
+Zap.\ Nau\v{c}n.\ Sem.\ Leningrad.\ Otdel.\ Mat.\ Inst.\ Steklov.\ (LOMI) \textbf{41} (1974), 14--24.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

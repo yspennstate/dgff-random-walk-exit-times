@@ -1,0 +1,10 @@
+Horizontal/vertical gadgets, shift -1 paths 95
+Horizontal/vertical gadgets, shift 0 paths 95
+Horizontal/vertical gadgets, shift 1 paths 95
+Dyadic arm connector, paths 95
+Dyadic arm connector, paths 95
+Dyadic arm connector, paths 95
+2 by 2: 16 masks, 7 nearest-neighbor horizontal crossings
+3 by 4: 4096 masks, 1985 nearest-neighbor horizontal crossings
+4 by 3: 4096 masks, 1041 nearest-neighbor horizontal crossings
+4 by 4: 65536 masks, 22193 nearest-neighbor horizontal crossings
